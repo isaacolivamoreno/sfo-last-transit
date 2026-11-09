@@ -11,10 +11,10 @@ We will help travelers decide whether a cheaper, later flight into SFO is worth 
 - **Intended users:** Travelers comparing candidate flights arriving at SFO.
 - **Prediction:** The probability that an arriving flight leaves too little time to catch the last feasible departure for a selected itinerary.
 - **Decision:** Which flight and transit itinerary offers the lowest expected total monetary cost.
-- **Scope:** The January pilot covers selected destinations served by direct BART or bus trips from SFO. We will include trips via Caltrain once we verify the SFO connector to Millbrae, its interchange time, and the combined fare. This is the pilot’s only transfer. Overnight routes are outside the pilot scope.
+- **Scope:** The standard 2025 backtest covers selected destinations served by direct BART or bus trips from SFO. We will include trips via Caltrain once we verify the SFO connector to Millbrae, its interchange time, and the combined fare; this is the only transfer in scope. Overnight routes are excluded. A January-only run is an optional quick pilot.
 - **Comparison endpoint:** The destination transit stop, so transit and rideshare costs cover the same journey.
 
-**Build sequence.** First, develop and evaluate the BTS flight-delay model. Then combine its delay probabilities with the January 2025 transit schedule and an assumed gate-to-boarding time. This gives a missed-connection probability for the selected trip from SFO to the destination stop and supports the flight-cost comparison.
+**Build sequence.** First, develop and validate the BTS flight-delay model with chronological splits in 2025, then evaluate flight-delay prediction on January–August 2026. Separately, use all 12 monthly 2025 transit schedules to construct connection scenarios and evaluate missed-connection probabilities using out-of-sample flight predictions. January-only is an optional quick run.
 
 ## 2. Data and Feasibility
 
@@ -25,9 +25,9 @@ We will help travelers decide whether a cheaper, later flight into SFO is worth 
 | BTS nationwide export, January 2025 pilot | 539,747 records and 18 fields; 10,832 SFO arrivals across 9 carriers and 74 origins | Flight features and historical outcome labels |
 | Cleaned BTS data, January–December 2025 | 144,519 scheduled SFO arrivals, including 143,165 regular arrivals with recorded delays | Model development and chronological validation |
 | Cleaned BTS data, January–August 2026 | 100,072 scheduled SFO arrivals, including 98,683 regular arrivals with recorded delays | Final flight-delay evaluation |
-| Regional GTFS, January 2025 | 688 routes, 205,561 trips, and 7,006,308 stop-time records | Date-specific routes, boarding stops, and last usable departures |
+| Regional GTFS, January–December 2025 | 12 monthly historical feeds downloaded and checked locally; the January feed has 688 routes, 205,561 trips, and 7,006,308 stop-time records | Date-specific routes, boarding stops, and last usable departures across 2025 |
 
-**January pilot flight checks**
+**January 2025 sample flight checks**
 
 - Excluding 94 cancellations and 6 diversions leaves **10,732 completed, non-diverted SFO arrivals**.
 - These records have no missing actual arrival times or arrival delays; **3,803** are scheduled at or after 18:00.
@@ -41,7 +41,7 @@ We will help travelers decide whether a cheaper, later flight into SFO is worth 
 - Handle GTFS times beyond `24:00`, flight arrival dates, and time zones; manually check sample itineraries.
 - Check eligible destination coverage and the proportion of missed connections after constructing labels.
 - The project data contains flight and transit timing. Traveler baggage status, baggage pickup time, and fares are supplied through traveler inputs or documented scenario assumptions.
-- We have a full year of 2025 flight records and a later 2026 flight test set. January 2025 is our matched flight-and-transit pilot. Evaluating missed connections on later dates requires the corresponding historical GTFS schedules. See the [data cleaning report](DATA_CLEANING_REPORT.md) for the flight file checks.
+- We have full-year 2025 flight records and all 12 matching 2025 historical GTFS feeds. The January subset remains available as an optional quick run. January–August 2026 is reserved for the flight-delay test only, so 2026 GTFS is outside the current scope. See the [data cleaning report](DATA_CLEANING_REPORT.md) for the flight file checks.
 
 ## 3. Prediction Task and Models
 
@@ -86,7 +86,7 @@ The construction follows three steps:
 - Use chronological training and validation splits within 2025. Reserve January–August 2026 for final flight-delay evaluation. Split original flights before expanding them into threshold or itinerary scenarios, keeping all examples from a flight together.
 - Fit preprocessing, tuning, and probability calibration using the 2025 development data. Evaluate **Brier score, log loss, calibration, and discrimination** on held-out flights and comparable delay thresholds.
 - Make the final probabilities nonincreasing as allowable delay grows. If grid predictions violate that ordering, apply a monotone adjustment across the grid and evaluate the adjusted probabilities. A longer gate-to-transit time should increase or leave unchanged the predicted miss risk.
-- Use January 2025 GTFS for the connection pilot. Score January pilot flights with a chronological split that keeps those evaluation flights out of model fitting. A later connection backtest will use the corresponding historical GTFS if obtained.
+- Use the full 2025 GTFS set for the standard connection backtest. Generate chronological out-of-sample predictions for evaluated 2025 flights so each flight is scored by a model not trained on its outcome. January-only remains an optional quick run. The 2026 test evaluates flight-delay prediction only.
 - Select models based on probability quality, stability, interpretability, and decision costs.
 
 ## 4. Decision Analysis and Robustness
@@ -123,7 +123,7 @@ For each flight and preselected transit itinerary:
 - Identify break-even fare differences and when recommendations reverse.
 - Static GTFS describes scheduled service, not actual transit disruptions.
 - Predictions are conditional on flight completion without diversion; cancellation and diversion costs are excluded.
-- January-only matched transit coverage, uncertain baggage time, weather, correlated delays, and traveler risk preferences limit the connection backtest. Predictive associations will not be interpreted causally.
+- Static historical GTFS does not capture actual transit disruptions; 2026 transit connections are outside scope. Uncertain baggage time, weather, correlated delays, and traveler risk preferences also limit the analysis. Predictive associations will not be interpreted causally.
 
 ## 5. Interactive Dashboard
 
@@ -134,7 +134,7 @@ For each flight and preselected transit itinerary:
 | Baggage option and transfer-time assumptions | Transit fare and expected total cost |
 | Rideshare cost estimate | Preferred option and break-even sensitivity view |
 
-The prototype will run locally and clearly label the January 2025 data as a historical demonstration. Assumed costs, transfer times, excluded overnight services, and missing real-time disruption information will be visible.
+The prototype will run locally and clearly label the 2025 data as a historical backtest. January-only is available as a quick run. Assumed costs, transfer times, excluded overnight services, and missing real-time disruption information will be visible.
 
 ## 6. Work Plan and Responsibilities
 
@@ -152,11 +152,11 @@ Individual owners remain unassigned. Each member will review a second workstream
 |---|---|
 | November 10 | Submit proposal and assign owners |
 | November 11–15 | Prepare flight features, delay thresholds, and baselines |
-| November 16–24 | Attend TA check-in, compare flight models, and verify sample January transit trips |
-| November 25–December 6 | Complete held-out flight tests, the January connection backtest, sensitivity analysis, and the dashboard |
+| November 16–24 | Attend TA check-in, compare flight models, and verify sample 2025 transit itineraries |
+| November 25–December 6 | Complete the held-out flight test, full-year 2025 connection backtest, sensitivity analysis, and dashboard |
 | December 18 | Submit final report, code, prototype, and run instructions |
 
-**Contingencies:** If labels are sparse, narrow destinations, pool sparse categories, or obtain more matched months. If Caltrain connections cannot be verified, begin with direct BART/bus routes and discuss the scope change with course staff.
+**Contingencies:** If labels are sparse, narrow destinations or pool sparse categories. If Caltrain connections cannot be verified, begin with direct BART/bus routes and discuss the scope change with course staff.
 
 ## 7. AI Use
 
