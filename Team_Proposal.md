@@ -1,7 +1,7 @@
 # Flight Choice and Last Transit Connections from SFO
 
 **IEOR 242A Team Proposal · Fall 2026**  
-**Team members:** Isaac Olivia-Moreno, Ruoyu Yan, Yuxin Wu, Carine van Wiechen, Hanle Zhu  
+**Team members:** Isaac Oliva-Moreno, Ruoyu Yan, Yuxin Wu, Carine van Wiechen, Hanle Zhu  
 **Proposal deadline:** November 10, 2026
 
 ## 1. Problem and Project Goals
