@@ -9,10 +9,12 @@
 We will help travelers decide whether a cheaper, later flight into SFO is worth the risk of missing public transportation and paying for rideshare.
 
 - **Intended users:** Travelers comparing candidate flights arriving at SFO.
-- **Prediction:** The probability of missing the last usable public transit connection; its complement is the probability of catching it.
+- **Prediction:** The probability that an arriving flight leaves too little time to catch the last feasible departure for a selected itinerary.
 - **Decision:** Which flight and transit itinerary offers the lowest expected total monetary cost.
-- **Scope:** Selected destinations reachable by one BART, Caltrain, or bus ride. Airport access to Caltrain at Millbrae is an explicit exception: we will include the connector schedule, interchange time, and fare. Other transfers and overnight routes are excluded.
+- **Scope:** The January pilot covers selected destinations served by direct BART or bus trips from SFO. We will include trips via Caltrain once we verify the SFO connector to Millbrae, its interchange time, and the combined fare. This is the pilot’s only transfer. Overnight routes are outside the pilot scope.
 - **Comparison endpoint:** The destination transit stop, so transit and rideshare costs cover the same journey.
+
+**Build sequence.** First, develop and evaluate the BTS flight-delay model. Then combine its delay probabilities with the January 2025 transit schedule and an assumed gate-to-boarding time. This gives a missed-connection probability for the selected trip from SFO to the destination stop and supports the flight-cost comparison.
 
 ## 2. Data and Feasibility
 
@@ -20,10 +22,12 @@ We will help travelers decide whether a cheaper, later flight into SFO is worth 
 
 | Source | Inspection findings | Main uses |
 |---|---|---|
-| BTS flight data, January 2025 | 539,747 records and 18 fields; 10,832 SFO arrivals across 9 carriers and 74 origins | Flight features and historical outcome labels |
+| BTS nationwide export, January 2025 pilot | 539,747 records and 18 fields; 10,832 SFO arrivals across 9 carriers and 74 origins | Flight features and historical outcome labels |
+| Cleaned BTS data, January–December 2025 | 144,519 scheduled SFO arrivals, including 143,165 regular arrivals with recorded delays | Model development and chronological validation |
+| Cleaned BTS data, January–August 2026 | 100,072 scheduled SFO arrivals, including 98,683 regular arrivals with recorded delays | Final flight-delay evaluation |
 | Regional GTFS, January 2025 | 688 routes, 205,561 trips, and 7,006,308 stop-time records | Date-specific routes, boarding stops, and last usable departures |
 
-**Flight feasibility checks**
+**January pilot flight checks**
 
 - Excluding 94 cancellations and 6 diversions leaves **10,732 completed, non-diverted SFO arrivals**.
 - These records have no missing actual arrival times or arrival delays; **3,803** are scheduled at or after 18:00.
@@ -36,26 +40,26 @@ We will help travelers decide whether a cheaper, later flight into SFO is worth 
 - Verify Caltrain connections through Millbrae; do not treat Caltrain as departing directly from SFO.
 - Handle GTFS times beyond `24:00`, flight arrival dates, and time zones; manually check sample itineraries.
 - Check eligible destination coverage and the proportion of missed connections after constructing labels.
-- Fare quotes and individual baggage times are absent. Costs will be user inputs or documented scenarios; transfer times will be explicit assumptions.
-- One month supports an initial experiment but limits seasonal conclusions. More matched flight/GTFS months are a contingency if available.
+- The project data contains flight and transit timing. Traveler baggage status, baggage pickup time, and fares are supplied through traveler inputs or documented scenario assumptions.
+- We have a full year of 2025 flight records and a later 2026 flight test set. January 2025 is our matched flight-and-transit pilot. Evaluating missed connections on later dates requires the corresponding historical GTFS schedules. See the [data cleaning report](DATA_CLEANING_REPORT.md) for the flight file checks.
 
 ## 3. Prediction Task and Models
 
 ### Constructing the target
 
-Each record represents one historical flight paired with a destination, service date, and baggage scenario. All arrival and boarding date-times will use the SFO local time zone, with full dates to handle midnight correctly.
+For flight-model training, each example pairs a historical flight with a prespecified delay threshold in minutes. The target is 1 when the recorded signed arrival delay exceeds that threshold and 0 otherwise. This uses the full 2025 flight dataset without requiring a transit itinerary for every training flight. For the connection backtest, each example pairs a flight with a selected itinerary and baggage scenario. Use full date-times in SFO local time to handle midnight and GTFS service-day offsets.
 
 | Variable name | Definition and unit | Role |
 |---|---|---|
 | `scheduled_gate_arrival_datetime` | Scheduled date and time the flight reaches its gate at SFO | Booking-time information; used to construct the time allowance |
-| `actual_gate_arrival_datetime` | Historical actual date and time the flight reaches its gate at SFO | Label construction only; never a predictor |
-| `has_checked_baggage` | Baggage scenario: 1 = checked baggage; 0 = no checked baggage | User input determining the transfer-time assumption |
+| `actual_gate_arrival_datetime` | Historical actual date and time the flight reaches its gate at SFO | Observed outcome for connection backtests |
+| `has_checked_baggage` | Traveler-selected scenario: checked bag or carry-on only | Dashboard input used to adjust the gate-to-transit time |
 | `gate_to_transit_boarding_minutes` | Assumed total minutes to deplane, collect baggage if applicable, and reach the first SFO transit boarding location | Scenario input used to construct the time allowance and label |
 | `last_feasible_sfo_departure_datetime` | Last scheduled departure from SFO that can reach the selected destination using the permitted itinerary | Derived from the transit schedule and service date |
 | `transit_boarding_buffer_minutes` | Extra minutes required to be at the boarding location before departure | Adjustable scenario assumption |
 | `latest_safe_boarding_datetime` | Last feasible SFO departure minus the boarding buffer | Derived cutoff used to construct the time allowance and label |
-| `allowable_flight_arrival_delay_minutes` | Latest safe boarding time minus scheduled gate arrival time and gate-to-boarding duration, expressed in minutes | **Constructed model feature**; may be negative |
-| `miss_last_transit_connection` | 1 if actual gate arrival plus gate-to-boarding duration exceeds the latest safe boarding time; otherwise 0 | **Binary target** under the specified scenario |
+| `allowable_flight_arrival_delay_minutes` | Latest safe boarding time minus scheduled gate arrival time and gate-to-boarding duration, expressed in minutes | Delay threshold supplied to the model; can be negative |
+| `miss_last_transit_connection` | 1 if actual gate arrival plus gate-to-boarding duration exceeds the latest safe boarding time; otherwise 0 | Observed outcome for the scenario backtest |
 | `predicted_miss_connection_probability` | Model-estimated probability of missing the selected connection, from 0 to 1 | Prediction used in the cost calculation |
 
 The construction follows three steps:
@@ -65,23 +69,24 @@ The construction follows three steps:
 3. **Missed-connection label** = 1 if actual gate arrival time + gate-to-boarding duration > latest safe boarding time; otherwise 0.
 
 - For Caltrain, derive `last_feasible_sfo_departure_datetime` by working backward from the onward train to the latest feasible SFO connector, including an interchange buffer at Millbrae. That interchange buffer is separate from the SFO boarding buffer.
-- Initially, checked baggage adds an **assumed 20 minutes** to `gate_to_transit_boarding_minutes`. Generate both baggage scenarios and vary this assumption in sensitivity analysis.
-- The unified binary model estimates `predicted_miss_connection_probability` from booking-time flight features and `allowable_flight_arrival_delay_minutes`. Baggage affects the prediction through this time allowance; it does not require a separate baggage predictor.
+- For the checked-bag scenario, start with an **illustrative 20-minute pickup allowance** added to `gate_to_transit_boarding_minutes`. Let travelers adjust the allowance, and compare both baggage scenarios in sensitivity analysis.
+- The classifier estimates the probability that flight delay exceeds each threshold. The dashboard evaluates that probability at the itinerary’s allowable delay, including the assumed time for checked baggage. If the selected itinerary has no scheduled departure on that service date, show it as unavailable.
 - **Predicted catch probability** = 1 − `predicted_miss_connection_probability`. No separate point prediction of delay is required.
 
 ### Features and model comparison
 
+- **Column names:** The cleaned CSVs retain their existing BTS column names. The modeling notebook will document how source columns such as `CRS_ARR_TIME` (scheduled arrival clock time) and `ARR_DELAY` (observed arrival delay in minutes) map to readable Python variables. Derived fields such as `allowable_flight_arrival_delay_minutes` are calculated in the notebook.
 - **Predictors:** Carrier, origin, scheduled times, calendar features, scheduled elapsed time, and `allowable_flight_arrival_delay_minutes`. Retain flight number only if sample support and validation justify it.
-- **Information timing:** Use only booking-time information. Actual arrival, realized delay, and post-booking weather outcomes cannot be predictors.
+- **Information timing:** Use booking-time flight information and the delay threshold as model inputs. Actual arrival and realized delay define historical outcomes. Baggage status affects the model input only through the scenario’s allowable delay.
 - **Simple baseline:** Training-set proportion of flights whose arrival delay exceeds `allowable_flight_arrival_delay_minutes`.
 - **Three model types:** Regularized logistic regression, random forest, and an RBF support-vector classifier, with validation-based probability calibration where needed.
 
 ### Evaluation
 
-- Split original flights chronologically into training, validation, and test sets **before** generating destination/baggage scenarios.
-- Keep all scenarios of a flight in the same split; fit preprocessing, tuning, and calibration without using the test set.
-- Evaluate **Brier score, log loss, calibration plots, and discrimination**, including checks by origin, time buffer, and baggage scenario.
-- Check that increased transfer time does not reduce predicted risk.
+- Use chronological training and validation splits within 2025. Reserve January–August 2026 for final flight-delay evaluation. Split original flights before expanding them into threshold or itinerary scenarios, keeping all examples from a flight together.
+- Fit preprocessing, tuning, and probability calibration using the 2025 development data. Evaluate **Brier score, log loss, calibration, and discrimination** on held-out flights and comparable delay thresholds.
+- Make the final probabilities nonincreasing as allowable delay grows. If grid predictions violate that ordering, apply a monotone adjustment across the grid and evaluate the adjusted probabilities. A longer gate-to-transit time should increase or leave unchanged the predicted miss risk.
+- Use January 2025 GTFS for the connection pilot. Score January pilot flights with a chronological split that keeps those evaluation flights out of model fitting. A later connection backtest will use the corresponding historical GTFS if obtained.
 - Select models based on probability quality, stability, interpretability, and decision costs.
 
 ## 4. Decision Analysis and Robustness
@@ -100,13 +105,13 @@ For each flight and preselected transit itinerary:
 **Expected total trip cost = flight ticket price + (1 − predicted miss-connection probability) × public transit itinerary fare + predicted miss-connection probability × fallback rideshare cost.**
 
 - Include any Caltrain connector fare in transit cost.
-- Assume travelers take the selected itinerary when feasible and rideshare otherwise.
+- For each selected itinerary, assume the traveler takes it when feasible and uses a rideshare otherwise. A later bus or train on another itinerary can be evaluated as a separate option.
 - Compare other eligible itineraries as separate options; do not assume their failure probabilities are independent.
 - Keep optional inconvenience penalties separate from monetary costs.
 
 ### Decision evaluation
 
-- Form candidate flight pairs sharing an origin and departure date, both arriving at SFO.
+- Form candidate flight pairs sharing an origin and departure date and serving the same SFO arrival night. Compare the same destination and baggage assumptions across options.
 - Compare model-based choices against **always choosing the cheaper flight** and **always choosing the earlier-arriving flight**.
 - Use identical assumed airfare differences and rideshare prices across models and policies; historical labels determine simulated transport costs.
 - Report average total cost, rideshare frequency, expensive outcomes, and uncertainty grouped by date.
@@ -118,7 +123,7 @@ For each flight and preselected transit itinerary:
 - Identify break-even fare differences and when recommendations reverse.
 - Static GTFS describes scheduled service, not actual transit disruptions.
 - Predictions are conditional on flight completion without diversion; cancellation and diversion costs are excluded.
-- One-month coverage, uncertain baggage time, weather, correlated delays, and traveler risk preferences limit conclusions. Predictive associations will not be interpreted causally.
+- January-only matched transit coverage, uncertain baggage time, weather, correlated delays, and traveler risk preferences limit the connection backtest. Predictive associations will not be interpreted causally.
 
 ## 5. Interactive Dashboard
 
@@ -146,9 +151,9 @@ Individual owners remain unassigned. Each member will review a second workstream
 | Date | Milestone |
 |---|---|
 | November 10 | Submit proposal and assign owners |
-| November 11–15 | Finalize data joins, labels, and baselines |
-| November 16–24 | Attend TA check-in and compare models |
-| November 25–December 6 | Complete backtests, sensitivity analysis, and dashboard; prepare for earliest presentation window |
+| November 11–15 | Prepare flight features, delay thresholds, and baselines |
+| November 16–24 | Attend TA check-in, compare flight models, and verify sample January transit trips |
+| November 25–December 6 | Complete held-out flight tests, the January connection backtest, sensitivity analysis, and the dashboard |
 | December 18 | Submit final report, code, prototype, and run instructions |
 
 **Contingencies:** If labels are sparse, narrow destinations, pool sparse categories, or obtain more matched months. If Caltrain connections cannot be verified, begin with direct BART/bus routes and discuss the scope change with course staff.
