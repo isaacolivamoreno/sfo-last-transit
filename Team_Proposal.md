@@ -138,14 +138,12 @@ The prototype will run locally and clearly label the 2025 data as a historical b
 
 ## 6. Work Plan and Responsibilities
 
-Individual owners remain unassigned. Each member will review a second workstream and prepare to explain the overall project.
-
 | Workstream | Initial responsibility | Owner |
 |---|---|---|
-| Flight data | Audit, arrival dates, features, and chronological splits | TBD |
+| Flight data | Audit, arrival dates, features, and chronological splits | Issac Olivia-Moreno |
 | Transit data | GTFS itineraries, Caltrain access, and cutoffs | TBD |
-| Prediction | Baselines, model comparison, and calibration | TBD |
-| Decision analysis | Cost policies, backtests, and robustness | TBD |
+| Prediction | Baselines, model comparison, and calibration | Hanle Zhu |
+| Decision analysis | Cost policies, backtests, and robustness | Carine van Wiechen |
 | Prototype and integration | Dashboard, reproducibility, and submission editing | TBD |
 
 | Date | Milestone |
