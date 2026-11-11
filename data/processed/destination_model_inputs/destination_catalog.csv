@@ -1,0 +1,37 @@
+city,destination_agency,destination_station,destination_id,station_key
+San Francisco,BA,Embarcadero,BA:embarcadero,embarcadero
+Berkeley,BA,Downtown Berkeley,BA:downtownberkeley,downtownberkeley
+Oakland,BA,12th Street / Oakland City Center,BA:12thstreetoaklandcitycenter,12thstreetoaklandcitycenter
+Richmond,BA,Richmond,BA:richmond,richmond
+El Cerrito,BA,El Cerrito Del Norte,BA:elcerritodelnorte,elcerritodelnorte
+Daly City,BA,Daly City,BA:dalycity,dalycity
+Colma,BA,Colma,BA:colma,colma
+South San Francisco,BA,South San Francisco,BA:southsanfrancisco,southsanfrancisco
+San Bruno,BA,San Bruno,BA:sanbruno,sanbruno
+Millbrae,BA,Millbrae,BA:millbrae,millbrae
+San Leandro,BA,San Leandro,BA:sanleandro,sanleandro
+Hayward,BA,Hayward,BA:hayward,hayward
+Union City,BA,Union City,BA:unioncity,unioncity
+Fremont,BA,Fremont,BA:fremont,fremont
+Milpitas,BA,Milpitas,BA:milpitas,milpitas
+San Jose (BART),BA,Berryessa / North San Jose,BA:berryessanorthsanjose,berryessanorthsanjose
+Dublin / Pleasanton,BA,Dublin / Pleasanton,BA:dublinpleasanton,dublinpleasanton
+Castro Valley,BA,Castro Valley,BA:castrovalley,castrovalley
+Orinda,BA,Orinda,BA:orinda,orinda
+Lafayette,BA,Lafayette,BA:lafayette,lafayette
+Walnut Creek,BA,Walnut Creek,BA:walnutcreek,walnutcreek
+Pleasant Hill,BA,Pleasant Hill / Contra Costa Centre,BA:pleasanthillcontracostacentre,pleasanthillcontracostacentre
+Concord,BA,Concord,BA:concord,concord
+Pittsburg,BA,Pittsburg / Bay Point,BA:pittsburgbaypoint,pittsburgbaypoint
+Antioch,BA,Antioch,BA:antioch,antioch
+Burlingame,CT,Burlingame,CT:burlingame,burlingame
+San Mateo,CT,San Mateo,CT:sanmateo,sanmateo
+Belmont,CT,Belmont,CT:belmont,belmont
+San Carlos,CT,San Carlos,CT:sancarlos,sancarlos
+Redwood City,CT,Redwood City,CT:redwoodcity,redwoodcity
+Menlo Park,CT,Menlo Park,CT:menlopark,menlopark
+Palo Alto,CT,Palo Alto,CT:paloalto,paloalto
+Mountain View,CT,Mountain View,CT:mountainview,mountainview
+Sunnyvale,CT,Sunnyvale,CT:sunnyvale,sunnyvale
+Santa Clara,CT,Santa Clara,CT:santaclara,santaclara
+San Jose (Caltrain),CT,San Jose Diridon,CT:sanjosediridon,sanjosediridon

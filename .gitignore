@@ -3,3 +3,4 @@ data/raw/
 .DS_Store
 data/processed/gtfs_2025/
 data/processed/bart_model_inputs/
+data/processed/destination_model_inputs/rail_schedule_cache/

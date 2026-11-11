@@ -1,0 +1,14 @@
+{
+  "transfer_buffers": [
+    3,
+    5,
+    10
+  ],
+  "maximum_transfer_wait_minutes": 120,
+  "next_day_arrival_limit_hour": 4,
+  "planning_start": "2025-01-01",
+  "planning_end": "2026-09-01",
+  "python": "3.14.8",
+  "pandas": "3.0.6",
+  "routing_version": 1
+}

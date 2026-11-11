@@ -1,0 +1,86 @@
+iata,name,iana_timezone,timezone_source
+ABQ,Albuquerque International Sunport,America/Denver,OpenFlights
+ACV,California Redwood Coast-Humboldt County Airport,America/Los_Angeles,OpenFlights
+ANC,Ted Stevens Anchorage International Airport,America/Anchorage,OpenFlights
+ASE,Aspen-Pitkin Co/Sardy Field,America/Denver,OpenFlights
+ATL,Hartsfield Jackson Atlanta International Airport,America/New_York,OpenFlights
+AUS,Austin Bergstrom International Airport,America/Chicago,OpenFlights
+BFL,Meadows Field,America/Los_Angeles,OpenFlights
+BIH,Eastern Sierra Regional Airport,America/Los_Angeles,"airportsdata (MIT), github.com/mborsetti/airportsdata"
+BNA,Nashville International Airport,America/Chicago,OpenFlights
+BOI,Boise Air Terminal/Gowen Field,America/Denver,OpenFlights
+BOS,General Edward Lawrence Logan International Airport,America/New_York,OpenFlights
+BUR,Bob Hope Airport,America/Los_Angeles,OpenFlights
+BWI,Baltimore/Washington International Thurgood Marshall Airport,America/New_York,OpenFlights
+BZN,Gallatin Field,America/Denver,OpenFlights
+CLD,Mc Clellan-Palomar Airport,America/Los_Angeles,OpenFlights
+CLE,Cleveland Hopkins International Airport,America/New_York,OpenFlights
+CLT,Charlotte Douglas International Airport,America/New_York,OpenFlights
+CMH,John Glenn Columbus International Airport,America/New_York,OpenFlights
+DAL,Dallas Love Field,America/Chicago,OpenFlights
+DCA,Ronald Reagan Washington National Airport,America/New_York,OpenFlights
+DEN,Denver International Airport,America/Denver,OpenFlights
+DFW,Dallas Fort Worth International Airport,America/Chicago,OpenFlights
+DTW,Detroit Metropolitan Wayne County Airport,America/New_York,OpenFlights
+EGE,Eagle County Regional Airport,America/Denver,OpenFlights
+EUG,Mahlon Sweet Field,America/Los_Angeles,OpenFlights
+EWR,Newark Liberty International Airport,America/New_York,OpenFlights
+FAT,Fresno Yosemite International Airport,America/Los_Angeles,OpenFlights
+FCA,Glacier Park International Airport,America/Denver,OpenFlights
+FLL,Fort Lauderdale Hollywood International Airport,America/New_York,OpenFlights
+GEG,Spokane International Airport,America/Los_Angeles,OpenFlights
+HDN,Yampa Valley Airport,America/Denver,OpenFlights
+HNL,Daniel K Inouye International Airport,Pacific/Honolulu,OpenFlights
+IAD,Washington Dulles International Airport,America/New_York,OpenFlights
+IAH,George Bush Intercontinental Houston Airport,America/Chicago,OpenFlights
+IND,Indianapolis International Airport,America/New_York,OpenFlights
+JAC,Jackson Hole Airport,America/Denver,OpenFlights
+JFK,John F Kennedy International Airport,America/New_York,OpenFlights
+KOA,Ellison Onizuka Kona International At Keahole Airport,Pacific/Honolulu,OpenFlights
+LAS,McCarran International Airport,America/Los_Angeles,OpenFlights
+LAX,Los Angeles International Airport,America/Los_Angeles,OpenFlights
+LIH,Lihue Airport,Pacific/Honolulu,OpenFlights
+MCI,Kansas City International Airport,America/Chicago,OpenFlights
+MCO,Orlando International Airport,America/New_York,OpenFlights
+MDW,Chicago Midway International Airport,America/Chicago,OpenFlights
+MFR,Rogue Valley International Medford Airport,America/Los_Angeles,OpenFlights
+MIA,Miami International Airport,America/New_York,OpenFlights
+MRY,Monterey Peninsula Airport,America/Los_Angeles,OpenFlights
+MSN,Dane County Regional Truax Field,America/Chicago,OpenFlights
+MSO,Missoula International Airport,America/Denver,OpenFlights
+MSP,Minneapolis-St Paul International/Wold-Chamberlain Airport,America/Chicago,OpenFlights
+MSY,Louis Armstrong New Orleans International Airport,America/Chicago,OpenFlights
+MTJ,Montrose Regional Airport,America/Denver,OpenFlights
+OGG,Kahului Airport,Pacific/Honolulu,OpenFlights
+OMA,Eppley Airfield,America/Chicago,OpenFlights
+ONT,Ontario International Airport,America/Los_Angeles,OpenFlights
+ORD,Chicago O'Hare International Airport,America/Chicago,OpenFlights
+OTH,Southwest Oregon Regional Airport,America/Los_Angeles,OpenFlights
+PDX,Portland International Airport,America/Los_Angeles,OpenFlights
+PHL,Philadelphia International Airport,America/New_York,OpenFlights
+PHX,Phoenix Sky Harbor International Airport,America/Phoenix,OpenFlights
+PIT,Pittsburgh International Airport,America/New_York,OpenFlights
+PSC,Tri Cities Airport,America/Los_Angeles,OpenFlights
+PSP,Palm Springs International Airport,America/Los_Angeles,OpenFlights
+PVD,Theodore Francis Green State Airport,America/New_York,OpenFlights
+PWM,Portland International Jetport Airport,America/New_York,OpenFlights
+RDD,Redding Municipal Airport,America/Los_Angeles,OpenFlights
+RDM,Roberts Field,America/Los_Angeles,OpenFlights
+RDU,Raleigh Durham International Airport,America/New_York,OpenFlights
+RNO,Reno Tahoe International Airport,America/Los_Angeles,OpenFlights
+RSW,Southwest Florida International Airport,America/New_York,OpenFlights
+SAN,San Diego International Airport,America/Los_Angeles,OpenFlights
+SAT,San Antonio International Airport,America/Chicago,OpenFlights
+SBA,Santa Barbara Municipal Airport,America/Los_Angeles,OpenFlights
+SBP,San Luis County Regional Airport,America/Los_Angeles,OpenFlights
+SDF,Louisville International Standiford Field,America/New_York,OpenFlights
+SEA,Seattle Tacoma International Airport,America/Los_Angeles,OpenFlights
+SFO,San Francisco International Airport,America/Los_Angeles,OpenFlights
+SLC,Salt Lake City International Airport,America/Denver,OpenFlights
+SMF,Sacramento International Airport,America/Los_Angeles,OpenFlights
+SNA,John Wayne Airport-Orange County Airport,America/Los_Angeles,OpenFlights
+STL,St Louis Lambert International Airport,America/Chicago,OpenFlights
+SUN,Friedman Memorial Airport,America/Denver,OpenFlights
+TPA,Tampa International Airport,America/New_York,OpenFlights
+TUS,Tucson International Airport,America/Phoenix,OpenFlights
+XNA,Northwest Arkansas Regional Airport,America/Chicago,OpenFlights

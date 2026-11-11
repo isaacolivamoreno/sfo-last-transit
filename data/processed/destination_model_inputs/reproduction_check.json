@@ -1,0 +1,14 @@
+{
+  "sample_service_dates": [
+    "2025-01-01",
+    "2025-01-27",
+    "2025-03-09",
+    "2025-11-02",
+    "2026-08-31",
+    "2026-09-01"
+  ],
+  "rows_matched": 648,
+  "all_columns_identical": true,
+  "raw_inputs_present": false,
+  "method": "All code cells executed in a fresh folder from the shared cleaned schedule ZIP only."
+}

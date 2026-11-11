@@ -2,3 +2,6 @@
 pandas>=2.2,<4
 numpy>=1.26,<3
 ipykernel>=6,<8
+
+# Timezone database for systems without an OS-provided IANA database.
+tzdata>=2025.1

@@ -1,0 +1,6 @@
+{
+  "rows_matched": 244591,
+  "all_columns_identical": true,
+  "raw_inputs_present": false,
+  "method": "All flight timestamp notebook cells rerun from shared flight CSVs and cleaned timezone lookup."
+}

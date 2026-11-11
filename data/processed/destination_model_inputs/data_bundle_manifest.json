@@ -1,0 +1,35 @@
+{
+  "files": {
+    "destination_deadlines.csv.gz": {
+      "sha256": "6421bc463c1413562ff54811fe16dd2bbfde93015760203e7955b250ae5f12e7",
+      "bytes": 824345
+    },
+    "destination_catalog.csv": {
+      "sha256": "fe44b5c078e5a308e017ef35c68f731a25a9604a1aef2887a9a35205abb57979",
+      "bytes": 2068
+    },
+    "rail_station_mapping.csv": {
+      "sha256": "983da1d8ce755aa11cb51db9515cdfc1a78758a91280361d1a8aeb8651a70765",
+      "bytes": 295195
+    },
+    "source_manifest.csv": {
+      "sha256": "498ceb24e6688524cd96c00ba5e2ce613d8a27a9ec5785d7ad08a81a7381b46c",
+      "bytes": 8974
+    },
+    "routing_daily_audit.csv": {
+      "sha256": "5b3fb0dcef3297659da290c892025996d0ba248d9ec887f1d55b0f1587909371",
+      "bytes": 23837
+    },
+    "routing_settings.json": {
+      "sha256": "d4defb88c12173882dcb5761f96e3746e8323c8aef559e9892262f228210624f",
+      "bytes": 261
+    },
+    "rail_schedule_cache.zip": {
+      "sha256": "6d08d96e8f0422293f290cd7ef4e6db4c2356e6757c66d1c241521e3cd57af3d",
+      "bytes": 54616360
+    }
+  },
+  "destination_choices": 36,
+  "service_dates": 609,
+  "scenario_rows": 65772
+}

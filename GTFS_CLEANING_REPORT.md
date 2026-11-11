@@ -6,7 +6,7 @@ Prepared November 10, 2026 for the SFO flight-choice project.
 
 The dashboard will recommend the cheapest candidate flight whose estimated probability of making a scheduled journey to the selected destination station meets the traveler's threshold. GTFS supplies the scheduled BART deadline. Historical flight records supply the observed arrival delay and booking-time predictors.
 
-The completed preparation covers usable BART departures from SFO and direction-level last departures. The agreed project scope now also includes city-to-station destination selection, direct BART journeys, one BART-to-BART transfer, and one BART-to-Caltrain transfer at Millbrae. The destination-specific routing remains to be implemented. The completed counts below describe the BART cleaning run.
+The completed preparation covers usable BART departures from SFO and direction-level last departures. The agreed project scope now also includes city-to-station destination selection, direct BART journeys, one BART-to-BART transfer, and one BART-to-Caltrain transfer at Millbrae. Destination-specific routing has now been completed in notebook 05. See DATA_HANDOFF_REPORT.md for the updated outputs and validation. This report retains the earlier BART extraction results as preparation history. The completed counts below describe the BART cleaning run.
 
 The user selects a supported Bay Area city mapped to a specific destination station, such as Berkeley to Downtown Berkeley. Eligible journeys are direct BART, one BART-to-BART transfer, or one BART-to-Caltrain transfer at Millbrae. Each journey permits at most one transfer. Use an adjustable 3-minute minimum between scheduled arrival and connecting departure, and compare 5- and 10-minute buffers in sensitivity analysis. Recommendations end at the displayed destination station.
 
@@ -75,7 +75,7 @@ IDs can change between feeds. Keep `feed_month` with IDs when auditing across mo
 
 ### Training and validation
 
-After the destination-routing step is implemented, choose the intended service date, destination station, and transfer-buffer scenario. Retrieve the latest SFO departure that completes a permitted direct or one-transfer itinerary. For each historical 2025 flight and airport-time scenario, calculate
+Using the destination-routing outputs from notebook 05, choose the intended service date, destination station, and transfer-buffer scenario. Retrieve the latest SFO departure that completes a permitted direct or one-transfer itinerary. For each historical 2025 flight and airport-time scenario, calculate
 
 `allowable_delay_minutes = (BART_deadline - scheduled_SFO_gate_arrival).total_seconds() / 60 - gate_to_platform_minutes`
 
@@ -89,13 +89,13 @@ After choosing the model with 2025 data, score January–August 2026 flights usi
 
 ### Dashboard
 
-Users supply candidate flights and ticket prices, travel date and a supported city mapped to a displayed station, an adjustable transfer buffer, a gate-to-platform time allowance, and a minimum acceptable catch probability. The planned routing step uses GTFS to determine the destination-specific schedule deadline for each scenario. The prediction accounts for flight arrival uncertainty while onward transit is assumed to operate on schedule. The model estimates the probability of meeting it. The dashboard chooses the cheapest candidate above the selected probability threshold and reports when no candidate qualifies.
+Users supply candidate flights and ticket prices, travel date and a supported city mapped to a displayed station, an adjustable transfer buffer, a gate-to-platform time allowance, and a minimum acceptable catch probability. The completed routing step uses GTFS to determine the destination-specific schedule deadline for each scenario. The prediction accounts for flight arrival uncertainty while onward transit is assumed to operate on schedule. The model estimates the probability of meeting it. The dashboard chooses the cheapest candidate above the selected probability threshold and reports when no candidate qualifies.
 
 ## Handoff items before constructing flight labels
 
-- Implement the agreed destination routing. Validate the city-to-station mapping, stops served, BART interchange platforms, and Millbrae Caltrain boarding platforms for each monthly feed. A connection must satisfy connecting departure >= arriving train arrival + the selected transfer buffer. Compare eligible journeys and keep the latest feasible SFO departure. Verify the result with manual examples for both 2025 and 2026. Transfer buffers represent an assumption, with 3 minutes as the default and 5 or 10 minutes as sensitivity scenarios.
+- Destination routing is completed in notebook 05, with checks and scope documented in DATA_HANDOFF_REPORT.md. For future changes, Validate the city-to-station mapping, stops served, BART interchange platforms, and Millbrae Caltrain boarding platforms for each monthly feed. A connection must satisfy connecting departure >= arriving train arrival + the selected transfer buffer. Compare eligible journeys and keep the latest feasible SFO departure. Verify the result with manual examples for both 2025 and 2026. Transfer buffers represent an assumption, with 3 minutes as the default and 5 or 10 minutes as sensitivity scenarios.
 
-- Reconstruct full scheduled SFO arrival dates first. BTS `FL_DATE` is the origin departure date. A direct join from that field to GTFS service date can mislabel overnight flights. Account for the origin timezone, scheduled elapsed time, and the intended SFO travel night.
+- Full scheduled SFO arrival dates are prepared in notebook 06. Use the verification flags. BTS `FL_DATE` is the origin departure date. A direct join from that field to GTFS service date can mislabel overnight flights. Account for the origin timezone, scheduled elapsed time, and the intended SFO travel night.
 - Convert the flight timestamps to a common timezone or UTC before subtracting them from the cleaned GTFS timestamps. Local timestamps contain seasonal UTC offsets, so use `pd.to_datetime(column, utc=True)` when loading them for duration calculations.
 - Decide the gate-to-platform and optional baggage allowances. These have not been measured in GTFS, and no scenario values have been imposed on the cleaned schedules.
 - Choose explicit treatment of cancellations and diversions. The cleaned flight CSVs retain those outcomes. They should not silently become ordinary catch or miss labels for completed flights.
