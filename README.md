@@ -57,3 +57,11 @@ The January 27, 2025 Caltrain source gap and four inconsistent flight timing rec
 Select the latest SFO departure that reaches the chosen station through an eligible itinerary. Subtract scheduled gate arrival and the gate-to-platform allowance from that departure. The resulting number of minutes is the allowable flight delay. Compare historical arrival delay with that allowance to construct the catch outcome using the timestamp-enriched flight files and their verification flags. BTS `FL_DATE` is the origin departure date, so it must not be treated automatically as the SFO arrival date.
 
 The later model will estimate catch probability from booking-time flight information and the allowable delay. The dashboard will recommend the cheapest flight meeting the traveler's probability threshold. Static schedules provide the planned deadline. Actual BART disruptions, airport walking time, baggage time, and prices require explicit assumptions or separate data.
+
+### Optional backup ride comparison
+
+Alongside the cheapest flight that meets the traveler's transit probability threshold, the dashboard could show the flight with the lowest expected total cost when the traveler is willing to take a backup ride. For each candidate flight:
+
+`Expected total cost = airfare + p × transit fare + (1 − p) × backup ride fare`
+
+Here, `p` is the estimated probability of making the scheduled transit journey. Use the same destination endpoint for both fares. For the demo, travelers can enter estimated fares for transit and a backup ride, such as Waymo or another rideshare service where available. Treat these as scenario inputs. Handle cancellations and diversions separately from the scenario where the flight reaches SFO and the traveler misses transit.
