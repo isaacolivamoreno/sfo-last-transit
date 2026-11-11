@@ -1,41 +1,61 @@
-# Last Transit from SFO
+# Flight Choice and Last Transit Connections from SFO
 
-We estimate the chance that a flight delay leaves a traveler too late
-to catch the last public transit connection from SFO to their destination.
+We help travelers choose the cheapest candidate flight that meets their minimum acceptable probability of making a scheduled transit journey from SFO to a supported Bay Area destination station.
 
-## Project phases
+## Agreed destination and transfer scope
 
-1. **Model flight delays.** Use `data/processed/sfo_flights_2025.csv` for development and chronological validation. Reserve `data/processed/sfo_flights_2026-01_to_2026-08.csv` for the final flight-delay test.
-2. **Evaluate transit connections.** Use all 12 monthly 2025 Regional GTFS feeds for the standard connection backtest. January-only is an optional quick run. Start with direct BART and bus trips, and include Caltrain via Millbrae once its connector and transfer time are verified. The departure cutoff and assumed gate-to-transit time determine how much flight delay the traveler can afford.
+The user selects a supported Bay Area city mapped to a specific destination station, such as Berkeley to Downtown Berkeley. Eligible journeys are direct BART, one BART-to-BART transfer, or one BART-to-Caltrain transfer at Millbrae. Each journey permits at most one transfer. Use an adjustable 3-minute minimum between scheduled arrival and connecting departure, and compare 5- and 10-minute buffers in sensitivity analysis. Recommendations end at the displayed destination station.
 
-## Data
+For each date and destination station, work backward through eligible trains to find the latest SFO BART departure that completes a feasible journey. Connecting trains must actually serve the selected destination. Retain the full itinerary, transfer station, departure and arrival timestamps, and transfer slack so the deadline can be audited. The final output should include one destination-specific deadline per service date, destination station, and transfer-buffer scenario, choosing the latest feasible SFO departure across eligible journeys. Report unavailable journeys explicitly.
 
-- BTS On-Time Performance provides historical flight arrivals and delays.
-- 511 Regional GTFS provides schedules for BART, Caltrain, and buses.
-- The standard matched flight-and-transit analysis uses January–December 2025. Store original downloads in `data/raw/`.
+The probability calculation uses flight arrival uncertainty and scheduled transit feasibility. Actual BART or Caltrain delays can affect the onward connection. Show the station endpoint and this schedule-based assumption in the dashboard.
 
-### Download the 2025 regional transit schedules
+## Current evaluation plan
 
-1. Request a free API token from [511 SF Bay](https://511.org/open-data/token).
-2. Replace `YOUR_TOKEN` with your own token. The `RG` option selects the regional feed, which includes BART, Caltrain, and bus schedules. 511 provides one historic archive per request, so download each month from `2025-01` through `2025-12` by changing the `historic=YYYY-MM` value. The URL below shows January as an example.
+| Stage | Flights | Transit schedules |
+|---|---|---|
+| Development and chronological validation | January–December 2025 | Matching monthly 2025 GTFS |
+| Final held-out connection test | January–August 2026 | Matching monthly 2026 GTFS |
 
-   ```text
-   https://api.511.org/transit/datafeeds?api_key=YOUR_TOKEN&operator_id=RG&historic=2025-01
-   ```
+Choose and calibrate the model using 2025 data. Reserve the 2026 flight outcomes for final evaluation. Keep all scenarios for the same original flight in the same split.
 
-3. Unzip each download into its own folder, `data/raw/511_regional_gtfs_YYYY-MM/`. For example, January's `stop_times.txt` should be at `data/raw/511_regional_gtfs_2025-01/stop_times.txt`. Check that `stops.txt`, `routes.txt`, `trips.txt`, and `calendar_dates.txt` are present in every monthly folder.
+## Run the data preparation
 
-Each teammate should download their own copy. The project owner has downloaded and checked all 12 months locally, but Git ignores `data/raw/` so the large raw feeds are not uploaded to GitHub. The extracted 2025 set uses about 33 GB of disk space; use the optional January-only quick run if you cannot spare that space. Keep your token and any download URL containing it private. [511 Regional GTFS download documentation](https://511.org/open-data/transit)
+1. Clone the repository and open its root folder in VS Code.
+2. Create a Python environment and install `requirements.txt`. Select that environment as the notebook kernel.
+3. Download the two cleaned flight CSVs from the team's agreed shared location into `data/processed/`. Their filenames are `sfo_flights_2025.csv` and `sfo_flights_2026-01_to_2026-08.csv`.
+4. Open `04_prepare_bart_model_inputs.ipynb` and run the cells from top to bottom. The notebook finds existing extracted feeds or ZIP archives in `data/raw/`. It can download missing months when `download_missing` is True. Enter your own free 511 token in the hidden prompt. The token is never written to the notebook.
+5. Inspect the audit and date-coverage outputs before using the deadline lookup.
 
-### Evaluation periods
+The existing flight exploration and broader transit notebooks remain available. Notebook 04 prepares the completed BART departure inputs for the routing stage and can run directly from raw GTFS without running notebooks 02 or 03.
 
-| Use | Data |
+## Raw transit inputs
+
+Use the monthly historical regional GTFS archive for each month from `2025-01` through `2026-08`. An extracted feed should be stored at `data/raw/511_regional_gtfs_YYYY-MM/`, or its archive at `data/raw/511_regional_gtfs_YYYY-MM.zip`. The notebook can read ZIPs directly, avoiding full extraction of unrelated regional files. Existing extracted 2025 feeds occupy approximately 33 GB. Allow additional disk space for 2026 regional archives.
+
+Get a personal token from [511](https://511.org/open-data/token). The public endpoint is `https://api.511.org/transit/datafeeds` with `operator_id=RG`, `historic=YYYY-MM`, and your `api_key`. Historical archive access and the default API request limit are described in the [511 transit documentation](https://511.org/open-data/transit). Keep authenticated URLs private.
+
+Raw inputs and generated BART tables are ignored by Git. Each teammate can reproduce the outputs using the notebook and their own token.
+
+## Completed preparation and remaining routing
+
+The tables below contain SFO BART departures and direction-level deadlines. Destination-specific direct journeys and the two permitted transfer types are the next routing step. Notebook 03 provides an initial 2025 Millbrae prototype; it does not yet verify which destination stops the matched Caltrain serves. The raw regional feeds already contain the BART and Caltrain schedules needed for both evaluation periods.
+
+## Generated tables
+
+Outputs are saved in `data/processed/bart_model_inputs/`.
+
+| File | Meaning |
 |---|---|
-| Flight-model development and chronological validation | 2025 BTS flight records |
-| Final flight-delay model test | January–August 2026 BTS flight records; no 2026 transit schedules in the current scope |
-| Standard transit-connection backtest | All 12 monthly 2025 regional GTFS feeds |
-| Optional quick run | January 2025 GTFS only |
+| `bart_sfo_departures_2025_2026.csv.gz` | Usable scheduled BART departures from SFO with an onward station |
+| `bart_sfo_last_departures_2025_2026.csv` | Last usable departure by service date, route label, headsign, and terminal |
+| `bart_daily_coverage.csv` | Every requested service date and whether usable BART service was found |
+| `bart_cleaning_audit.csv` | Monthly source paths, record counts, and cleaning checks |
 
-Use chronological, out-of-sample flight predictions for the 2025 connection backtest so an evaluated flight is not scored by a model trained on its outcome. The 2026 flight set evaluates flight-delay prediction only. No 2026 GTFS download is needed for the current project scope.
+See [GTFS_CLEANING_REPORT.md](GTFS_CLEANING_REPORT.md) for the observed results, assumptions, and model handoff.
 
-Match each itinerary to its GTFS service date. For trips around midnight, use full arrival and departure dates and handle GTFS times after `24:00:00`. If a boundary itinerary depends on a service date outside 2025, obtain that adjacent-month archive or exclude the affected boundary case.
+## Use in the model and dashboard
+
+After destination routing is implemented, select the latest SFO departure that reaches the chosen station through an eligible itinerary. Subtract scheduled gate arrival and the gate-to-platform allowance from that departure. The resulting number of minutes is the allowable flight delay. Compare historical arrival delay with that allowance to construct the catch outcome once full flight arrival dates are reconstructed. BTS `FL_DATE` is the origin departure date, so it must not be treated automatically as the SFO arrival date.
+
+The later model will estimate catch probability from booking-time flight information and the allowable delay. The dashboard will recommend the cheapest flight meeting the traveler's probability threshold. Static schedules provide the planned deadline. Actual BART disruptions, airport walking time, baggage time, and prices require explicit assumptions or separate data.

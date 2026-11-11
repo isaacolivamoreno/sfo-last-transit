@@ -1,3 +1,5 @@
 data/raw/
 .env
 .DS_Store
+data/processed/gtfs_2025/
+data/processed/bart_model_inputs/

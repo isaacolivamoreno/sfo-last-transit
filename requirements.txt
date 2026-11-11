@@ -1,0 +1,4 @@
+# Select this Python environment as the VS Code notebook kernel.
+pandas>=2.2,<4
+numpy>=1.26,<3
+ipykernel>=6,<8
