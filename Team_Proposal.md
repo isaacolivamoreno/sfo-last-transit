@@ -141,10 +141,10 @@ The prototype will run locally and clearly label the 2025 data as a historical b
 | Workstream | Initial responsibility | Owner |
 |---|---|---|
 | Flight data | Audit, arrival dates, features, and chronological splits | Isaac Oliva-Moreno |
-| Transit data | GTFS itineraries, Caltrain access, and cutoffs | TBD |
+| Transit data | GTFS itineraries, Caltrain access, and cutoffs | Ruoyu Yan |
 | Prediction | Baselines, model comparison, and calibration | Hanle Zhu |
 | Decision analysis | Cost policies, backtests, and robustness | Carine van Wiechen |
-| Prototype and integration | Dashboard, reproducibility, and submission editing | TBD |
+| Prototype and integration | Dashboard, reproducibility, and submission editing | Yuxin Wu |
 
 | Date | Milestone |
 |---|---|
