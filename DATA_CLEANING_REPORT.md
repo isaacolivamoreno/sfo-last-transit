@@ -47,3 +47,7 @@ The flight key combines flight date, operating airline, flight number, origin, d
 ## Updated destination scope
 
 The dashboard will support cities mapped to specific BART or Caltrain stations, using direct BART journeys or at most one BART-to-BART or Millbrae BART-to-Caltrain transfer. Destination routing will use an adjustable 3-minute transfer buffer, with 5- and 10-minute sensitivity scenarios, to derive the latest feasible SFO departure. Notebook 05 now completes that routing stage. Notebook 06 enriches the original flight CSVs with verified full SFO arrival timestamps and an explicit default service-night date. See DATA_HANDOFF_REPORT.md for the current shared data, checks, and exceptions. See the GTFS cleaning report for implementation status.
+
+## Separate baggage source
+
+The new 2024–2025 baggage source is prepared separately by `07_clean_baggage_delivery.ipynb`. Its outputs are in `data/processed/baggage_inputs/`. No existing flight CSV has been changed or merged. See [BAGGAGE_CLEANING_REPORT.md](BAGGAGE_CLEANING_REPORT.md) for the cleaning audit, candidate merge fields, and unresolved definitions.

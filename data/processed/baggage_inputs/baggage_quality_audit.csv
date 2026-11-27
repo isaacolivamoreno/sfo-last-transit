@@ -1,0 +1,11 @@
+check,flagged_records,percent_of_records
+flag_missing_merge_key,2,0.0
+flag_unhandled_flight_suffix,0,0.0
+flag_duplicate_candidate_key,4192,2.58
+flag_missing_or_unparsed_time,379,0.23
+flag_first_before_arrival,9562,5.88
+flag_last_before_arrival,2652,1.63
+flag_last_before_first,3,0.0
+flag_long_wait,2230,1.37
+flag_arrival_copy_mismatch,0,0.0
+flag_duplicate_event,0,0.0

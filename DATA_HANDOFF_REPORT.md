@@ -96,3 +96,9 @@ A clean-folder reproduction used the shared rail ZIP with no raw feeds. Six repr
 5. Split original flights chronologically before repeating them across destinations or allowance scenarios. Select and calibrate models within 2025, then evaluate once on the 2026 origin-date test file. Only then integrate the predictions and fare comparison into the dashboard.
 
 No models or scenario labels were fitted or generated in this preparation. The remaining work is modeling, scenario design, decision evaluation, and the dashboard, using the shared cleaned data.
+
+## November 27 addition: baggage delivery
+
+Notebook 07 and the five files in `data/processed/baggage_inputs/` add a reproducible baggage preparation handoff. All 162,522 source rows are retained with traceable Excel row numbers, normalized labels, parsed timestamps, durations, candidate merge fields, and quality flags. The source covers 2024 and 2025; it does not supply observed 2026 baggage outcomes.
+
+This addition does not change existing flight or transit tables. The next teammate must verify source definitions, resolve duplicate candidate keys, audit the 2025 match coverage, and agree on how to represent passenger baggage time. See [BAGGAGE_CLEANING_REPORT.md](BAGGAGE_CLEANING_REPORT.md) before merging or selecting filters. Actual baggage timestamps cannot be used as booking-time predictors, and any carried-forward baggage estimate for 2026 must be disclosed.

@@ -65,3 +65,9 @@ Alongside the cheapest flight that meets the traveler's transit probability thre
 `Expected total cost = airfare + p × transit fare + (1 − p) × backup ride fare`
 
 Here, `p` is the estimated probability of making the scheduled transit journey. Use the same destination endpoint for both fares. For the demo, travelers can enter estimated fares for transit and a backup ride, such as Waymo or another rideshare service where available. Treat these as scenario inputs. Handle cancellations and diversions separately from the scenario where the flight reaches SFO and the traveler misses transit.
+
+## Baggage delivery preparation
+
+Notebook [07_clean_baggage_delivery.ipynb](07_clean_baggage_delivery.ipynb) prepares the supplied 2024–2025 baggage records. Teammates can load the five outputs in `data/processed/baggage_inputs/` directly. To rerun, place `baggage_delivery_2024_2025.xlsx` in `data/raw/baggage/`, install the updated requirements, and run the notebook from the repository root.
+
+All records are retained with quality flags and candidate flight keys. This is not yet a merged or model-ready baggage dataset. Confirm the airport, arrival-event definition, timezone, and codeshare identifiers before matching to the 2025 flights. Actual baggage observations must not become booking-time prediction inputs. See [BAGGAGE_CLEANING_REPORT.md](BAGGAGE_CLEANING_REPORT.md) for the audit, merge instructions, and open choices. There are no 2026 baggage observations.

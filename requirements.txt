@@ -5,3 +5,6 @@ ipykernel>=6,<8
 
 # Timezone database for systems without an OS-provided IANA database.
 tzdata>=2025.1
+
+# Read the baggage delivery Excel workbook in notebook 07.
+openpyxl>=3.1,<4

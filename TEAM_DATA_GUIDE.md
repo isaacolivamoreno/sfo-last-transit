@@ -50,3 +50,11 @@ Use `destination_catalog.csv` for the city/station dropdown. Query deadlines by 
 - Notebook 06 contains the full flight timestamp code. It reruns from the two original flight CSVs already in GitHub and the shared `airport_timezones.csv`. Raw airport downloads are unnecessary when that lookup is present.
 - Routing settings use 3-, 5-, and 10-minute transfer buffers, a 120-minute maximum transfer wait, and arrival by 4 AM the following day. Flight service-night mapping also uses 4 AM. Keep the settings aligned if you change them.
 - Detailed results, exceptions, source credits, and reproduction checks are documented in `DATA_HANDOFF_REPORT.md` at the repository root.
+
+## Baggage handoff
+
+Use `data/processed/baggage_inputs/baggage_delivery_prepared.csv.gz` as the complete prepared source. `baggage_records_for_review.csv.gz` is the flagged subset; it is not a separate population to append. The remaining three CSVs contain the quality audit, monthly coverage, and column types.
+
+Notebook 07 restores labels within actual merged Excel ranges, standardizes names, parses timestamps, calculates durations, and flags questionable records without deleting them. To reproduce, obtain the source workbook separately if sharing is permitted and put it at `data/raw/baggage/baggage_delivery_2024_2025.xlsx`. Install the updated `requirements.txt` and run notebook 07 from the repository root.
+
+Before merging, read [BAGGAGE_CLEANING_REPORT.md](BAGGAGE_CLEANING_REPORT.md). It explains candidate keys, overnight dates, duplicate-key handling, codeshares, missing records, and leakage. Preserve `flight_id` and unmatched flights. No merge or baggage-time policy has been chosen yet.
