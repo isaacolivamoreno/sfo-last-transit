@@ -36,3 +36,7 @@ flag_arrival_copy_mismatch,bool
 flag_duplicate_event,bool
 timing_order_valid,bool
 review_required,boolean
+exclude_repeat_event,bool
+included_in_duration_analysis,bool
+duration_exclusion_reason,object
+candidate_for_merge_review,boolean

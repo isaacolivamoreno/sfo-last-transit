@@ -58,3 +58,7 @@ Use `data/processed/baggage_inputs/baggage_delivery_prepared.csv.gz` as the comp
 Notebook 07 restores labels within actual merged Excel ranges, standardizes names, parses timestamps, calculates durations, and flags questionable records without deleting them. To reproduce, obtain the source workbook separately if sharing is permitted and put it at `data/raw/baggage/baggage_delivery_2024_2025.xlsx`. Install the updated `requirements.txt` and run notebook 07 from the repository root.
 
 Before merging, read [BAGGAGE_CLEANING_REPORT.md](BAGGAGE_CLEANING_REPORT.md). It explains candidate keys, overnight dates, duplicate-key handling, codeshares, missing records, and leakage. Preserve `flight_id` and unmatched flights. No merge or baggage-time policy has been chosen yet.
+
+### Recommended baggage duration dataset
+
+Notebook 07 now applies a documented joint-duration policy. Start duration exploration from `data/processed/baggage_inputs/baggage_duration_analysis.csv.gz`. Missing or inconsistent timestamp sequences are held in `baggage_duration_exclusions.csv.gz` with reasons. Long waits remain included. Separate merge-candidate and key-review files preserve the distinction between timing usability and verified flight matching. See BAGGAGE_CLEANING_REPORT.md for the complete output list and remaining definition checks.

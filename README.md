@@ -68,6 +68,10 @@ Here, `p` is the estimated probability of making the scheduled transit journey. 
 
 ## Baggage delivery preparation
 
-Notebook [07_clean_baggage_delivery.ipynb](07_clean_baggage_delivery.ipynb) prepares the supplied 2024–2025 baggage records. Teammates can load the five outputs in `data/processed/baggage_inputs/` directly. To rerun, place `baggage_delivery_2024_2025.xlsx` in `data/raw/baggage/`, install the updated requirements, and run the notebook from the repository root.
+Notebook [07_clean_baggage_delivery.ipynb](07_clean_baggage_delivery.ipynb) prepares the supplied 2024–2025 baggage records. Teammates can load the preparation and policy outputs in `data/processed/baggage_inputs/` directly. To rerun, place `baggage_delivery_2024_2025.xlsx` in `data/raw/baggage/`, install the updated requirements, and run the notebook from the repository root.
 
 All records are retained with quality flags and candidate flight keys. This is not yet a merged or model-ready baggage dataset. Confirm the airport, arrival-event definition, timezone, and codeshare identifiers before matching to the 2025 flights. Actual baggage observations must not become booking-time prediction inputs. See [BAGGAGE_CLEANING_REPORT.md](BAGGAGE_CLEANING_REPORT.md) for the audit, merge instructions, and open choices. There are no 2026 baggage observations.
+
+### Recommended baggage duration dataset
+
+Notebook 07 now applies a documented joint-duration policy. Start duration exploration from `data/processed/baggage_inputs/baggage_duration_analysis.csv.gz`. Missing or inconsistent timestamp sequences are held in `baggage_duration_exclusions.csv.gz` with reasons. Long waits remain included. Separate merge-candidate and key-review files preserve the distinction between timing usability and verified flight matching. See BAGGAGE_CLEANING_REPORT.md for the complete output list and remaining definition checks.

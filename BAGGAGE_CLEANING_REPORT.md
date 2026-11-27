@@ -1,6 +1,6 @@
 # Baggage data cleaning and handoff
 
-Prepared November 27, 2026. This is a separate preparation step for the team's airport-exit-time scenarios. No baggage model, flight merge, passenger pickup assumption, or final exclusion policy has been selected.
+Prepared November 27, 2026. This is a separate preparation step for the team's airport-exit-time scenarios. No baggage model, flight merge, or passenger pickup assumption has been selected. The recommended joint-duration cleaning policy below is now applied.
 
 ## Source and reproduction
 
@@ -8,7 +8,7 @@ Prepared November 27, 2026. This is a separate preparation step for the team's a
 - Store the workbook at `data/raw/baggage/baggage_delivery_2024_2025.xlsx`. Raw files are ignored by Git. Teammates can use the prepared CSV without the workbook; rerunning the cleaning requires the source workbook, shared separately if permitted.
 - Open the repository root in VS Code, install `requirements.txt`, select that environment as the notebook kernel, and run `07_clean_baggage_delivery.ipynb` top-to-bottom. `PROJECT_ROOT = Path.cwd()` expects the notebook working directory to be the repository root. Change the visible paths if needed.
 - The notebook uses pandas and openpyxl. It reads the source without modifying it and regenerates the files in `data/processed/baggage_inputs/`.
-- All nine code cells executed successfully through Python with saved table outputs. A live notebook viewer was not visually inspected.
+- All eleven code cells executed successfully through Python with saved table outputs. A live notebook viewer was not visually inspected.
 
 ## What was cleaned
 
@@ -20,7 +20,7 @@ The source has 162,522 records: 74,332 dated 2024 and 88,190 dated 2025, across 
 4. Parse arrival, first-bag, last-bag, and duplicate arrival timestamps. Leave them timezone-naive until the source timezone is confirmed.
 5. Calculate first/last-bag minutes since recorded arrival and minutes between first and last bag.
 6. Extract candidate carrier/flight-number fields, origin code, and local arrival date for a later merge. These are candidate keys, not validated BTS identifiers.
-7. Preserve every row and flag missing values, invalid time ordering, long waits, duplicate candidate keys, and other issues. No rows were deleted, no timestamps were shifted, and no final model filter was chosen.
+7. Preserve every row and flag missing values, invalid time ordering, long waits, duplicate candidate keys, and other issues. All source rows remain in the full prepared file. A separate joint-duration dataset applies the policy below; timestamps are not shifted and no model filter is selected.
 
 The duplicate arrival column matches the original. `LONG_WAIT_MINUTES = 180` is a review threshold only. The main export retains longer waits. An optional under-three-hour comparison in the notebook truncates the tail and must not be mistaken for the final cleaned population.
 
@@ -95,3 +95,20 @@ for column in ['arrival_time_local', 'first_bag_time_local', 'last_bag_time_loca
 ## Proposed GitHub handoff
 
 Include notebook 07, this report, updated README/data guides/requirements, and the five processed baggage outputs. Do not include the raw workbook, credentials, or unrelated edits. The raw workbook is already covered by `data/raw/` in `.gitignore`. No team-proposal changes are needed because the proposal has already been submitted.
+
+## Recommended cleaning policy applied in notebook 07
+
+The November 27 follow-up applies an explicit duration-analysis policy and retains the complete prepared source. Exclude missing/unparsed timestamps and inconsistent arrival/first/last ordering from the joint-duration dataset, with row-level exclusion reasons. Keep long waits and zero-minute durations. Remove only additional exact repeated event rows, if found; the current data has none. These rules assume the source event definitions imply arrival <= first bag <= last bag and remain subject to provider confirmation.
+
+Additional files in `data/processed/baggage_inputs/`:
+
+| File | Purpose |
+|---|---|
+| `baggage_duration_analysis.csv.gz` | Recommended joint first/last-bag duration population, including long waits |
+| `baggage_duration_exclusions.csv.gz` | Excluded records and all applicable reasons |
+| `baggage_merge_candidates.csv.gz` | Usable durations with complete, unique candidate keys; source definitions and flight-side matching still need verification |
+| `baggage_merge_key_review.csv.gz` | Usable durations held aside because candidate flight keys need review |
+| `baggage_cleaning_policy_counts.csv` | Reconciled inclusion/exclusion and merge-review counts |
+| `baggage_policy_by_airline.csv`, `baggage_policy_by_month.csv` | Exclusion rates to assess selection bias |
+
+The original five preparation files remain available. The duration cohort does not imply confirmed merge eligibility or exact passenger pickup time. Do not add the review subsets back to their parent files. Notebook 07 includes the reasons for each choice and a presentation-ready explanation.

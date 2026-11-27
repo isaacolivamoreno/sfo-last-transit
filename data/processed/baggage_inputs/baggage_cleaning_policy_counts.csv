@@ -1,0 +1,8 @@
+decision,records
+source_records,162522
+included_in_joint_duration_analysis,152582
+excluded_from_joint_duration_analysis,9940
+long_waits_retained_in_duration_analysis,2149
+additional_exact_repeats_removed,0
+merge_candidates_pending_definition_and_match_checks,148657
+usable_durations_needing_key_review,3925
