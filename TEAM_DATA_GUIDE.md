@@ -62,3 +62,39 @@ Before merging, read [BAGGAGE_CLEANING_REPORT.md](BAGGAGE_CLEANING_REPORT.md). I
 ### Recommended baggage duration dataset
 
 Notebook 07 now applies a documented joint-duration policy. Start duration exploration from `data/processed/baggage_inputs/baggage_duration_analysis.csv.gz`. Missing or inconsistent timestamp sequences are held in `baggage_duration_exclusions.csv.gz` with reasons. Long waits remain included. Separate merge-candidate and key-review files preserve the distinction between timing usability and verified flight matching. See BAGGAGE_CLEANING_REPORT.md for the complete output list and remaining definition checks.
+
+## Integrated flight and transit data
+
+Open `sfo_prepared.sqlite` with Python's built-in SQLite driver or any SQLite viewer. The database contains 244,591 flights, 65,772 rail deadlines with full itineraries, 36 destination stations, and all 162,522 prepared 2024–2025 baggage records. The `flight_transit_scenarios` view joins 244,587 verified scheduled flights to 108 destination and transfer-buffer combinations per flight (26,415,396 rows). Four flights with unresolved scheduled clocks remain in `flights` for audit. Filter by destination and buffer before loading into pandas.
+
+| Table or view | Grain and purpose |
+| --- | --- |
+| `flights` | One row per stable `flight_id`. Includes both booking information and actual outcomes. |
+| `destination_catalog` | One row per selectable station for the dashboard. |
+| `deadlines` | One row per service date, destination, and 3-, 5-, or 10-minute transfer buffer. Includes itinerary and coverage status. |
+| `flight_transit_scenarios` | One row per verified scheduled flight and destination/buffer. Joins on `transit_service_date = service_date`. Includes outcome fields for auditing. |
+| `model_input_base` | Booking-time and schedule fields plus gate-to-train minutes. Use identifiers and split labels for joining and partitioning. |
+| `baggage_prepared` | All prepared source records with inclusion flags, exclusion reasons, review flags, and delivery durations. Filter `included_in_duration_analysis = 1` to reproduce the duration cohort. |
+| `provisional_baggage_matches_2025` | Exact candidate keys with uniquely matched verified 2025 actual arrivals and signed timestamp differences. |
+| `baggage_match_coverage_2025` | Provisional match rates by carrier and origin departure month, with all 2025 development flights in the denominator. |
+
+## Export a model scenario
+
+From the repository root, with Python and pandas installed, run:
+
+```bash
+python prepare_data.py data/processed sfo_prepared.sqlite
+python export_scenario.py sfo_prepared.sqlite berkeley_example --destination BA:downtownberkeley --transfer-minutes 3 --gate-to-platform-minutes 30
+```
+
+The 30-minute gate-to-platform value is illustrative. Supply the team's chosen value or run sensitivity scenarios. Model on `booking_features.csv.gz` and join `historical_outcomes.csv.gz` on `flight_id` for labels. Use the destination catalog to choose any of the 36 stations. When reading exported HHMM fields with pandas, set `dtype={'CRS_DEP_TIME': 'string', 'CRS_ARR_TIME': 'string'}` to keep leading zeros.
+
+`allowable_delay_minutes = gate_to_train_minutes - gate_to_platform_minutes`. Gate-to-train minutes is the difference between the latest scheduled SFO train departure and the scheduled gate arrival, calculated in UTC. A verified regular arrival with an available itinerary gets a label of 1 when `ARR_DELAY <= allowable_delay_minutes`, and 0 otherwise. Cancellations, diversions, unresolved actual arrivals, unavailable schedules, and the January 27, 2025 Caltrain source gap get a blank label and a reason. Group scenarios by stable flight ID. Use January–September 2025 origin dates for training and October–December 2025 for validation as a reproducible starting split. Keep the January–August 2026 origin-date cohort held out for final evaluation. The split is assigned to original flights before destination expansion.
+
+## Baggage evidence and limits
+
+The match uses actual SFO local arrival date, carrier, flight number, and origin. It requires complete keys, uniqueness on both sides, and eligibility from notebook 07's merge-candidate output. This yields 62,366 provisional matches. The median signed time difference is zero minutes. There are 452 matches more than five minutes apart in absolute time, including five more than an hour apart. Review these differences and confirm the source airport, local timezone, arrival-event semantics and operating-carrier/codeshare mappings before treating matches as verified. No time tolerance was imposed on the provisional keys. All flights remain in `flights`, including unmatched records. The baggage file supplies no 2026 observations. Observed baggage timestamps and delivered-bag durations are excluded from booking features. Delivery duration does not measure passenger pickup or the complete gate-to-platform journey.
+
+## Rebuild and audit
+
+Run `python prepare_data.py /path/to/original/repo/data/processed sfo_prepared.sqlite` using the processed files supplied in the original repository ZIP. See DATA_HANDOFF_REPORT.md and BAGGAGE_CLEANING_REPORT.md for source details. `validation_summary.json`, `transit_join_audit.csv`, and `baggage_match_coverage_2025.csv` summarize the checks. Historical rail outcomes reflect scheduled feasibility. Actual train operations and historical booking prices are outside the supplied inputs.
