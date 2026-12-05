@@ -1,0 +1,92 @@
+{
+  "selection": {
+    "selected": "random_forest_coarse",
+    "rule": "2025 Berkeley 30min validation Brier, log loss tie-break; empirical baseline eligible",
+    "candidates": [
+      "random_forest_coarse",
+      "random_forest_fine",
+      "boosting_coarse",
+      "boosting_fine",
+      "baseline_empirical"
+    ],
+    "test_data_used": false
+  },
+  "supported_scenarios": [
+    [
+      "BA:downtownberkeley",
+      3,
+      30
+    ],
+    [
+      "BA:downtownberkeley",
+      3,
+      50
+    ],
+    [
+      "BA:embarcadero",
+      3,
+      30
+    ],
+    [
+      "BA:embarcadero",
+      3,
+      50
+    ],
+    [
+      "BA:12thstreetoaklandcitycenter",
+      3,
+      30
+    ],
+    [
+      "BA:12thstreetoaklandcitycenter",
+      3,
+      50
+    ],
+    [
+      "CT:paloalto",
+      3,
+      30
+    ],
+    [
+      "CT:paloalto",
+      3,
+      50
+    ],
+    [
+      "BA:downtownberkeley",
+      5,
+      30
+    ],
+    [
+      "BA:downtownberkeley",
+      10,
+      30
+    ]
+  ],
+  "grid": [
+    -1440,
+    -180,
+    -60,
+    -30,
+    0,
+    15,
+    30,
+    60,
+    90,
+    120,
+    180,
+    360,
+    720,
+    1440,
+    2880
+  ],
+  "fit_period": "2025-01 through 2025-08",
+  "calibration_period": "2025-09 (method may be none)",
+  "development_validation": "2025-10 through 2025-12",
+  "final_test": "2026-01 through 2026-08, including boundary arrivals",
+  "database_sha256": "ad9df4f62121461833170f601ce3fb2905e62366de67240480afd8785e6cf388",
+  "model_sha256": "be5109953be6051478279410d48ba0462d43ea912e6ebc9905e452838c16b34e",
+  "runner_sha256": "1bee6821f0011ff302248baaff2d5bef902fced12969f4cdbceb181259936a31",
+  "test_outcomes_used_for_selection": false,
+  "conditional_scope": "verified regular arrivals, available scheduled itinerary"
+}

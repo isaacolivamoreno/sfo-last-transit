@@ -1,0 +1,44 @@
+{
+  "date_clusters": 92,
+  "repetitions": 500,
+  "seed": 42,
+  "scope": "fixed models, no retraining",
+  "models": [
+    {
+      "file": "modeling/results/validation/random_forest/predictions.csv.gz",
+      "brier_95_interval": [
+        0.0170928842113294,
+        0.024378558810965904
+      ],
+      "log_loss_95_interval": [
+        0.0662325192288738,
+        0.09042135840968024
+      ]
+    },
+    {
+      "file": "modeling/results/validation/boosting/predictions.csv.gz",
+      "brier_95_interval": [
+        0.01701513355109854,
+        0.02454502322113269
+      ],
+      "log_loss_95_interval": [
+        0.06858855734047078,
+        0.09400720220519052
+      ]
+    }
+  ],
+  "paired_vs_first": [
+    {
+      "file": "modeling/results/validation/boosting/predictions.csv.gz",
+      "direction": "this minus first",
+      "brier_difference_95_interval": [
+        -0.00014657785654893993,
+        0.000193183483288615
+      ],
+      "log_loss_difference_95_interval": [
+        0.0018257192157790693,
+        0.003913644315087159
+      ]
+    }
+  ]
+}

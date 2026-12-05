@@ -1,0 +1,20 @@
+2026-12-04 21:30:45,139 random_forest curves 0 / 100071
+2026-12-04 21:30:46,525 random_forest curves 8192 / 100071
+2026-12-04 21:30:47,925 random_forest curves 16384 / 100071
+2026-12-04 21:30:49,418 random_forest curves 24576 / 100071
+2026-12-04 21:30:50,792 random_forest curves 32768 / 100071
+2026-12-04 21:30:52,174 random_forest curves 40960 / 100071
+2026-12-04 21:30:53,562 random_forest curves 49152 / 100071
+2026-12-04 21:30:54,943 random_forest curves 57344 / 100071
+2026-12-04 21:30:56,316 random_forest curves 65536 / 100071
+2026-12-04 21:30:57,691 random_forest curves 73728 / 100071
+2026-12-04 21:30:59,071 random_forest curves 81920 / 100071
+2026-12-04 21:31:00,446 random_forest curves 90112 / 100071
+2026-12-04 21:31:01,836 random_forest curves 98304 / 100071
+2026-12-04 21:31:49,317 Original-grid final test: logistic
+2026-12-04 21:31:59,287 Original-grid final test: cart
+2026-12-04 21:32:09,032 Original-grid final test: random_forest
+2026-12-04 21:32:34,508 Original-grid final test: boosting
+2026-12-04 21:32:45,045 Original-grid final test: mlp
+2026-12-04 21:32:55,486 Original-grid final test: baseline_constant
+2026-12-04 21:32:56,652 Original-grid final test: baseline_empirical

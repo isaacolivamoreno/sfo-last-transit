@@ -1,0 +1,5 @@
+{
+  "selected_model": "random_forest",
+  "selection_rule": "2025 Oct-Dec Brier score, then log loss; includes baselines",
+  "final_test_run": false
+}

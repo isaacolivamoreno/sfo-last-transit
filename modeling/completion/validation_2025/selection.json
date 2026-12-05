@@ -1,0 +1,12 @@
+{
+  "selected": "random_forest_coarse",
+  "rule": "2025 Berkeley 30min validation Brier, log loss tie-break; empirical baseline eligible",
+  "candidates": [
+    "random_forest_coarse",
+    "random_forest_fine",
+    "boosting_coarse",
+    "boosting_fine",
+    "baseline_empirical"
+  ],
+  "test_data_used": false
+}

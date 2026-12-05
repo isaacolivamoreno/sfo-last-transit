@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+smoke_*
+TEAM15_MODEL_HANDOFF.zip
+completion/validation_2025/*_raw_grid.csv.gz
+results/**/predictions.csv.gz
+!results/validation/random_forest/predictions.csv.gz
+!results/validation/baseline_empirical/predictions.csv.gz
+completion/**/predictions.csv.gz
+!completion/final_test_2026/scenarios/BA_downtownberkeley_transfer3_airport30/random_forest_coarse/predictions.csv.gz
+!completion/final_test_2026/scenarios/BA_downtownberkeley_transfer3_airport30/baseline_empirical/predictions.csv.gz

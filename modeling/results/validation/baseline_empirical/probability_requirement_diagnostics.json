@@ -1,0 +1,20 @@
+[
+  {
+    "minimum_probability": 0.8,
+    "qualifying_rows": 34263,
+    "coverage": 0.9439103005592441,
+    "observed_catch_rate": 0.9820506085281498
+  },
+  {
+    "minimum_probability": 0.9,
+    "qualifying_rows": 33433,
+    "coverage": 0.9210446568776,
+    "observed_catch_rate": 0.9869589926120899
+  },
+  {
+    "minimum_probability": 0.95,
+    "qualifying_rows": 32689,
+    "coverage": 0.9005482244689936,
+    "observed_catch_rate": 0.9897519043103185
+  }
+]

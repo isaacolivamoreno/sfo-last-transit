@@ -1,0 +1,13 @@
+[
+  {
+    "scenario": "berkeley_example",
+    "year": 2025,
+    "rows": 144516,
+    "eligible": 143162,
+    "status_counts": {
+      "verified_regular_arrival": 143162,
+      "cancelled": 1192,
+      "diverted": 162
+    }
+  }
+]

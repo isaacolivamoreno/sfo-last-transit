@@ -1,0 +1,102 @@
+[
+  {
+    "destination": "BA:downtownberkeley",
+    "transfer": 3,
+    "airport_minutes": 30,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  },
+  {
+    "destination": "BA:downtownberkeley",
+    "transfer": 3,
+    "airport_minutes": 50,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  },
+  {
+    "destination": "BA:embarcadero",
+    "transfer": 3,
+    "airport_minutes": 30,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  },
+  {
+    "destination": "BA:embarcadero",
+    "transfer": 3,
+    "airport_minutes": 50,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  },
+  {
+    "destination": "BA:12thstreetoaklandcitycenter",
+    "transfer": 3,
+    "airport_minutes": 30,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  },
+  {
+    "destination": "BA:12thstreetoaklandcitycenter",
+    "transfer": 3,
+    "airport_minutes": 50,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  },
+  {
+    "destination": "CT:paloalto",
+    "transfer": 3,
+    "airport_minutes": 30,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  },
+  {
+    "destination": "CT:paloalto",
+    "transfer": 3,
+    "airport_minutes": 50,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  },
+  {
+    "destination": "BA:downtownberkeley",
+    "transfer": 5,
+    "airport_minutes": 30,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  },
+  {
+    "destination": "BA:downtownberkeley",
+    "transfer": 10,
+    "airport_minutes": 30,
+    "scheduled_flights": 100071,
+    "labeled_flights": 98682,
+    "schedule_status": {
+      "available": 100071
+    }
+  }
+]

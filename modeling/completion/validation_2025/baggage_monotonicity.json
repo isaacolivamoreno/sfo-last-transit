@@ -1,0 +1,22 @@
+[
+  {
+    "destination": "BA:downtownberkeley",
+    "common_flights": 36299,
+    "violations": 0
+  },
+  {
+    "destination": "BA:embarcadero",
+    "common_flights": 36299,
+    "violations": 0
+  },
+  {
+    "destination": "BA:12thstreetoaklandcitycenter",
+    "common_flights": 36299,
+    "violations": 0
+  },
+  {
+    "destination": "CT:paloalto",
+    "common_flights": 36299,
+    "violations": 0
+  }
+]

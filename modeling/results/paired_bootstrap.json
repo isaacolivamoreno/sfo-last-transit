@@ -1,0 +1,136 @@
+{
+  "date_clusters": 92,
+  "repetitions": 500,
+  "seed": 42,
+  "scope": "fixed models, no retraining",
+  "models": [
+    {
+      "file": "modeling/results/validation/baseline_empirical/predictions.csv.gz",
+      "brier_95_interval": [
+        0.01717713663112906,
+        0.025451023056998402
+      ],
+      "log_loss_95_interval": [
+        0.06625892298521731,
+        0.09693018519947831
+      ]
+    },
+    {
+      "file": "modeling/results/validation/logistic/predictions.csv.gz",
+      "brier_95_interval": [
+        0.01835648607115912,
+        0.026756535590935725
+      ],
+      "log_loss_95_interval": [
+        0.07474913571730248,
+        0.11234690450664148
+      ]
+    },
+    {
+      "file": "modeling/results/validation/cart/predictions.csv.gz",
+      "brier_95_interval": [
+        0.0176177166771569,
+        0.025074922619928566
+      ],
+      "log_loss_95_interval": [
+        0.06784574762253168,
+        0.09451669508398841
+      ]
+    },
+    {
+      "file": "modeling/results/validation/random_forest/predictions.csv.gz",
+      "brier_95_interval": [
+        0.0170928842113294,
+        0.024378558810965904
+      ],
+      "log_loss_95_interval": [
+        0.0662325192288738,
+        0.09042135840968024
+      ]
+    },
+    {
+      "file": "modeling/results/validation/boosting/predictions.csv.gz",
+      "brier_95_interval": [
+        0.01701513355109854,
+        0.02454502322113269
+      ],
+      "log_loss_95_interval": [
+        0.06858855734047078,
+        0.09400720220519052
+      ]
+    },
+    {
+      "file": "modeling/results/validation/mlp/predictions.csv.gz",
+      "brier_95_interval": [
+        0.021843320556151964,
+        0.03126733684509671
+      ],
+      "log_loss_95_interval": [
+        0.09006187843694032,
+        0.13604408585940275
+      ]
+    }
+  ],
+  "paired_vs_first": [
+    {
+      "file": "modeling/results/validation/logistic/predictions.csv.gz",
+      "direction": "this minus first",
+      "brier_difference_95_interval": [
+        0.0008767043616665078,
+        0.0014851384197832164
+      ],
+      "log_loss_difference_95_interval": [
+        0.00820998104221651,
+        0.01543785240323455
+      ]
+    },
+    {
+      "file": "modeling/results/validation/cart/predictions.csv.gz",
+      "direction": "this minus first",
+      "brier_difference_95_interval": [
+        -0.0005190879584244776,
+        0.0006705280954973806
+      ],
+      "log_loss_difference_95_interval": [
+        -0.002810216352813708,
+        0.0026578415576688033
+      ]
+    },
+    {
+      "file": "modeling/results/validation/random_forest/predictions.csv.gz",
+      "direction": "this minus first",
+      "brier_difference_95_interval": [
+        -0.0012130383256435447,
+        0.00011402598204470769
+      ],
+      "log_loss_difference_95_interval": [
+        -0.0070043824231672365,
+        0.00029806677144656986
+      ]
+    },
+    {
+      "file": "modeling/results/validation/boosting/predictions.csv.gz",
+      "direction": "this minus first",
+      "brier_difference_95_interval": [
+        -0.0010356918541287263,
+        -4.0138593197571976e-05
+      ],
+      "log_loss_difference_95_interval": [
+        -0.0030593842914218095,
+        0.0026614638702734984
+      ]
+    },
+    {
+      "file": "modeling/results/validation/mlp/predictions.csv.gz",
+      "direction": "this minus first",
+      "brier_difference_95_interval": [
+        0.004403609864352441,
+        0.00619338097961166
+      ],
+      "log_loss_difference_95_interval": [
+        0.02337614095636949,
+        0.039630999640177286
+      ]
+    }
+  ]
+}

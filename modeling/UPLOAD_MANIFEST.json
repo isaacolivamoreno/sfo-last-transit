@@ -1,0 +1,1757 @@
+{
+  "base_commit": "65b07ebc931deb94d160ff786cc9df689e6e4a3d",
+  "file_count_excluding_manifest": 350,
+  "bytes_excluding_manifest": 35837697,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 526,
+      "sha256": "1ae949a20108fbe44cfab64f0f10f90d4927ed07ca01c6197933369828518b7c"
+    },
+    {
+      "path": "GITHUB_GUIDE.md",
+      "bytes": 4240,
+      "sha256": "1c0513eeef47ddcddca75596f3a3c2187ce2d9d601f1cddb6fe3c870165cb2c3"
+    },
+    {
+      "path": "HANDOFF_README.md",
+      "bytes": 6222,
+      "sha256": "5f0a90076d565b7a333557f4a7d27c5fce9d4fd4994cc88982fee7b9222ddd0f"
+    },
+    {
+      "path": "MODELING_COMPLETION_REPORT.md",
+      "bytes": 17807,
+      "sha256": "caa0415892d70c675c1e78d4933b3d85553062e065a7a595ea66f066ad5a6eca"
+    },
+    {
+      "path": "MODELING_DESIGN.md",
+      "bytes": 19643,
+      "sha256": "7d866d19d4490287cb519a8d97395a7d675905477e73b850eb54db692c84ed8f"
+    },
+    {
+      "path": "MODELING_RESULTS.md",
+      "bytes": 11901,
+      "sha256": "365ea7b58bc8e4f55444050fd7e386222b995f01f7fec38b6f67d26a1e02c03c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9065,
+      "sha256": "452455494ef94b79503379ec5c886a779754926023f0b2f922d38762c9266c94"
+    },
+    {
+      "path": "bootstrap_metrics.py",
+      "bytes": 3374,
+      "sha256": "68ba20f38b56fcfc9ee2d362fc37a1b55b5334f33923407ebf21aeff2953c7e0"
+    },
+    {
+      "path": "catch_model.py",
+      "bytes": 24854,
+      "sha256": "9faa471a3eddc9ca0174f943679facf51150d359829a2dfa825b6ab1ccb7d37c"
+    },
+    {
+      "path": "check_seed_stability.py",
+      "bytes": 1579,
+      "sha256": "f5c5c83ffe5417c56c3aa60c1a0e598d443a839ea07f71b7842ecb9987b3e45d"
+    },
+    {
+      "path": "complete_modeling.py",
+      "bytes": 17130,
+      "sha256": "1bee6821f0011ff302248baaff2d5bef902fced12969f4cdbceb181259936a31"
+    },
+    {
+      "path": "completion/final_test_2026/local_calibration.csv",
+      "bytes": 17969,
+      "sha256": "137cd4bdd01674f35781d54ac63c5e6b1516b231b2add1c8b68c9132f0247310"
+    },
+    {
+      "path": "completion/final_test_2026/monthly_metrics.csv",
+      "bytes": 2271,
+      "sha256": "0ae1300f6ccceecacf1d34f97c1995ae54aad0ed10391d15c1a82e41a98900ff"
+    },
+    {
+      "path": "completion/final_test_2026/original_models_comparison.csv",
+      "bytes": 1249,
+      "sha256": "94fd16dff405d2e14ec8b5c86071138ba3e2e5a106acbd6bb30047524621bf36"
+    },
+    {
+      "path": "completion/final_test_2026/paired_bootstrap.json",
+      "bytes": 1265,
+      "sha256": "4a830fec27d67b4cee0744f3d249cd55cbd980e8011e630bcda7d84a9a8099a9"
+    },
+    {
+      "path": "completion/final_test_2026/scenario_audit.json",
+      "bytes": 2170,
+      "sha256": "a2fd4e5ac2eac59571cd58df8c18cc0daa5b906bf9d867f1f62209e38be81174"
+    },
+    {
+      "path": "completion/final_test_2026/scenario_metrics.csv",
+      "bytes": 4116,
+      "sha256": "b703ceb8f32f1f7850e0973510fd7a84c556debaa1aaf00c5fdc77dc5aa5d5ca"
+    },
+    {
+      "path": "completion/final_test_2026/scenarios/BA_downtownberkeley_transfer3_airport30/baseline_empirical/predictions.csv.gz",
+      "bytes": 3077445,
+      "sha256": "c7d4d699e060a9db0b60aac145e471d758278fe6d3bbb1ad2be884f78930627c"
+    },
+    {
+      "path": "completion/final_test_2026/scenarios/BA_downtownberkeley_transfer3_airport30/random_forest_coarse/predictions.csv.gz",
+      "bytes": 4005242,
+      "sha256": "fdb5379f762fefa5960428121beb84dc1029c7f2463979e695e48d8e55692e17"
+    },
+    {
+      "path": "completion/final_test_2026/test_completed.json",
+      "bytes": 141,
+      "sha256": "184cc49dfe22ad3c9eb59b8fa4d68e8f2b8f8671aecbdf2629a581ab029ada43"
+    },
+    {
+      "path": "completion/final_test_2026/test_started.json",
+      "bytes": 99,
+      "sha256": "8dd8d64037d584c43395cfdea5198aba13af31382c57f5837ebac9d6173f38c0"
+    },
+    {
+      "path": "completion/frozen/manifest.json",
+      "bytes": 1748,
+      "sha256": "990252da23a697a8333d419784c69165f8a41c539e0583592dc5efedd5dfa580"
+    },
+    {
+      "path": "completion/frozen/model.joblib",
+      "bytes": 5856306,
+      "sha256": "be5109953be6051478279410d48ba0462d43ea912e6ebc9905e452838c16b34e"
+    },
+    {
+      "path": "completion/validation_2025/baggage_monotonicity.json",
+      "bytes": 401,
+      "sha256": "ba70fb0ab67615a077e2ce2f619a5e02e6bd41641aa314492e0e69f840fba796"
+    },
+    {
+      "path": "completion/validation_2025/grid_comparison.csv",
+      "bytes": 1361,
+      "sha256": "d200717a03a28d153381590498de54750def4b591f05fc29059dd0e50e7847ae"
+    },
+    {
+      "path": "completion/validation_2025/local_calibration.csv",
+      "bytes": 17802,
+      "sha256": "171c332c67f3e25718a9e508f756a090d391d61f0e75777e5578ad57b65665ab"
+    },
+    {
+      "path": "completion/validation_2025/scenario_audit.json",
+      "bytes": 2150,
+      "sha256": "90bac54423325675979afd55ab0388f1229c71d745aae4d6b3f3c89ab37d353e"
+    },
+    {
+      "path": "completion/validation_2025/scenario_metrics.csv",
+      "bytes": 4104,
+      "sha256": "748c7018daed49e05182ada4223643ecde75eb77ee666e70a5e5152a4d074892"
+    },
+    {
+      "path": "completion/validation_2025/selected_model.joblib",
+      "bytes": 5856306,
+      "sha256": "be5109953be6051478279410d48ba0462d43ea912e6ebc9905e452838c16b34e"
+    },
+    {
+      "path": "completion/validation_2025/selection.json",
+      "bytes": 313,
+      "sha256": "e239319b6ace3c3c80b40526c0333636593dded316aecb5f445ca62bd7fd08b1"
+    },
+    {
+      "path": "completion_final_test.log",
+      "bytes": 1203,
+      "sha256": "75a509bacb2ddccd68eb2e83420ee90b391bb8b7e9e8c25401c1db3f5d80593d"
+    },
+    {
+      "path": "completion_validation.log",
+      "bytes": 555,
+      "sha256": "cb46c92176b82e01ce0d66148a882043d3241f53f9777d0563780c923bc56219"
+    },
+    {
+      "path": "config.json",
+      "bytes": 1585,
+      "sha256": "e910de335897c6053a47e35332452620de1dbbbf297f38cbd54c476d30d2d1ff"
+    },
+    {
+      "path": "decision_analysis.py",
+      "bytes": 5847,
+      "sha256": "8678b387904cc71542073fd64cff939e2542541a22097d70d4678529d17226bc"
+    },
+    {
+      "path": "development_run.log",
+      "bytes": 1587,
+      "sha256": "ab6dae5dd62b7a43d061138566f1dd7414cb69fdcd9b97cb5d7bdddf2f666282"
+    },
+    {
+      "path": "handoff/README.md",
+      "bytes": 6264,
+      "sha256": "ba094b4a02561b88c3aa4c1abf8ad7745cfbff9eee06c8d9fe99e13246c220af"
+    },
+    {
+      "path": "handoff/RELIABILITY_NOTES.md",
+      "bytes": 1059,
+      "sha256": "e51d7b07f31a3a0cc9046c022fa034a1016df2476156a5a37a2cc33fa6cc5b81"
+    },
+    {
+      "path": "handoff/acceptance_checks.json",
+      "bytes": 165,
+      "sha256": "d0b435efd8a501fc836b76f451ea184826002c9d654a5eaa10df63084aa4f649"
+    },
+    {
+      "path": "handoff/catch_model.py",
+      "bytes": 24854,
+      "sha256": "9faa471a3eddc9ca0174f943679facf51150d359829a2dfa825b6ab1ccb7d37c"
+    },
+    {
+      "path": "handoff/environment.json",
+      "bytes": 89,
+      "sha256": "bf703b188b32307aa1807fc5301f29e6f91f32ebd3daee7706d97e40156f958b"
+    },
+    {
+      "path": "handoff/example_input.csv",
+      "bytes": 438,
+      "sha256": "5103c3e7bb824915cab21a187faa514ef377f53c32357b2883143e0cb371081f"
+    },
+    {
+      "path": "handoff/example_output.csv",
+      "bytes": 511,
+      "sha256": "a900ac0764af9e82d2feb42c1e9cbe56395aab6da61772c2ad2363de9c8e2748"
+    },
+    {
+      "path": "handoff/file_checksums.json",
+      "bytes": 985,
+      "sha256": "e5dd32226cadd26b3771e777302997739304d7a85833a845025148e3d2f4e18c"
+    },
+    {
+      "path": "handoff/manifest.json",
+      "bytes": 1748,
+      "sha256": "990252da23a697a8333d419784c69165f8a41c539e0583592dc5efedd5dfa580"
+    },
+    {
+      "path": "handoff/model.joblib",
+      "bytes": 5856306,
+      "sha256": "be5109953be6051478279410d48ba0462d43ea912e6ebc9905e452838c16b34e"
+    },
+    {
+      "path": "handoff/predictor.py",
+      "bytes": 3686,
+      "sha256": "8f73a6ab7b2796058944998e5d09cc3fa3e8ab60e324d42990bcdb508906c7b6"
+    },
+    {
+      "path": "handoff/requirements.txt",
+      "bytes": 61,
+      "sha256": "995d821cd1c4889a1e6f48090ccc6b587774fe51f3ad9699b070eaaea2a3d00c"
+    },
+    {
+      "path": "predictor.py",
+      "bytes": 3686,
+      "sha256": "8f73a6ab7b2796058944998e5d09cc3fa3e8ab60e324d42990bcdb508906c7b6"
+    },
+    {
+      "path": "requirements-modeling.txt",
+      "bytes": 210,
+      "sha256": "87caa000346bec511fbd0290e9b82894e583064f57cc30a0cbb06c90d54723bb"
+    },
+    {
+      "path": "results/config_snapshot.json",
+      "bytes": 2373,
+      "sha256": "9b723edd6191cc9f84be4c7bbf894a669a24762492fc75fbe5749ca89ceb0a9b"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_1/none/calibration_bins.csv",
+      "bytes": 526,
+      "sha256": "aebd83585623ee9a3e39751769c900cc76ce84a65355eeb42878e6599fef74d0"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_1/none/group_metrics.csv",
+      "bytes": 7688,
+      "sha256": "edd60e3cf49b5567bcc0c8d3b118e34201b618ec5c2204d8a3838da9f9369cef"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_1/none/metrics.json",
+      "bytes": 488,
+      "sha256": "5817cf2169eeccf48663305438ef507fe583ac1d73ff8fb95bbc973fc65a4888"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "67253114e54224cce19925e1cda102a863941ae79cac61aa982819f02bdcd8bd"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 527,
+      "sha256": "c8e38728e036cd7a945c08c221d69e0b873b80d1fa3e5156e67e6d566f8f7bec"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7683,
+      "sha256": "c594e719e2746c16042be0469f2145b495ac2bd3e5d782d160f03a6fb899d87d"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_1/sigmoid/metrics.json",
+      "bytes": 487,
+      "sha256": "6ad938a9d5ecfef0a632e5caba27c079c3ec028b526b389d72081e926a7ba1cf"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "5e0b456079c2923da45b0a81c2fa697b294ea0b10ae981ebd252fb39bc61eb49"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_2/none/calibration_bins.csv",
+      "bytes": 490,
+      "sha256": "b2c6284c00b3c5ac96e439ed51da32bc93cbddf902145b1ce70fc5374e09db61"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_2/none/group_metrics.csv",
+      "bytes": 7618,
+      "sha256": "1cca024c3e39b9a9ec3f9bba786d77f2286010c75ad73418c7df29b2c33d87c2"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_2/none/metrics.json",
+      "bytes": 486,
+      "sha256": "726ac33f0ff2f124525ecb62f7868f31c9fab79c13816562e4bfc48cf260c200"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "771d3a4197ddde416955bb7a89a7741151334e9b8dd2473e8183139b19624512"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 508,
+      "sha256": "eb9b4662dd0646c8efe5ce9e47c3dbb288389c1d6833bbf64d08353f51910148"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7642,
+      "sha256": "a102ce2674e18016195efe379e2085766954db0bb54496c09d0da04f59b8472e"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_2/sigmoid/metrics.json",
+      "bytes": 486,
+      "sha256": "1a27c799277be8647ed250bd646c3eb3fe75648e15233d07acd50f90aab99556"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "c36cb334e57a93928543a6f403a8462e266cc67b759a82e2cf39ff19bdcff4b8"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_3/none/calibration_bins.csv",
+      "bytes": 477,
+      "sha256": "8450d8cee09ae1f3e0c08f14c1e777f6cf3c67f88bb663fe066edfafc23d84a5"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_3/none/group_metrics.csv",
+      "bytes": 7400,
+      "sha256": "d14f9979801a4fa46dbb43ab64632af3cc032926de39ea3fab970bb3852a6c66"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_3/none/metrics.json",
+      "bytes": 489,
+      "sha256": "68e8d308c510b060313707e7a4532de87926a454dc921f13ae9f8c7099653423"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "dea4f42152bfc6c18801f0d4f7c3af809896bc0bb57a04150a6d8dc462152b99"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 476,
+      "sha256": "6919866e4212e106c1178f0209fe23f217ea3ff5c30a28a057e6c2968ec53e6c"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7394,
+      "sha256": "7158a6f2bfbd92ed1df9f397187dcadc7c1e1ea19604aacf6700e26c7da535e3"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_3/sigmoid/metrics.json",
+      "bytes": 489,
+      "sha256": "6d849b941ea35bd77287715a19d48b7a8db0c6761118906137b403c726ff3afc"
+    },
+    {
+      "path": "results/cv/boosting_0/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "62bca0950d2c5da844e85cddb975c207b4c867ac4852ba0a1d6f66199b719f58"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_1/none/calibration_bins.csv",
+      "bytes": 363,
+      "sha256": "e8023254ae4794cef7322cc730731697b3760df140d10d57713d55bbdf4a3125"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_1/none/group_metrics.csv",
+      "bytes": 7711,
+      "sha256": "e86c598e12eee7be8fada823afa526e5fad4a43d9d05c774c15de732d513f75b"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_1/none/metrics.json",
+      "bytes": 486,
+      "sha256": "9fa99ff007c4bd94fa216c2b7114f16f5057a9aa96473a7d5684af319fea080a"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "12e233f3cb8b64a2f3856020af33bfaabd8a069da4032e3e96b8d02ec805298f"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 349,
+      "sha256": "ee2278425c14647b4584c90f57f9ba28a0835881fc1ae80bc459bb2bc0c897f8"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7714,
+      "sha256": "89352339f017d0b4044095e9e8b7d594a79eda9699883f14f516d9f3988011de"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_1/sigmoid/metrics.json",
+      "bytes": 486,
+      "sha256": "7b0f87c34744bd83ba1dfe308fd066fd79b2f8645652071a8619defd84a19ae2"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "3fb5cd0bf3ae2ae4a2700a4870302946cc37b8b5df64d8c6ae15711dfb4bd908"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_2/none/calibration_bins.csv",
+      "bytes": 349,
+      "sha256": "a9b4cd32fe8d87c4aa0b6f66005adea072db713c0912cd725758c0711ee85f25"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_2/none/group_metrics.csv",
+      "bytes": 7630,
+      "sha256": "56c4110a7f635751a9d4c9889d9dc21c6a89110aaaa2f196b8af3aa5f5072fab"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_2/none/metrics.json",
+      "bytes": 488,
+      "sha256": "00c9759d3c43802988224e5704cb115a53dbd0d0a7ab370613459d5c690fbfc8"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "94f33a27e146f085c92e1460ffc24fa88a09252670826c2d7eaf3043c65a81a1"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 348,
+      "sha256": "0e5371507e8dae5780231b93b7bb30e37cd8006f057e96eb9cb67dc14d244010"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7637,
+      "sha256": "7e1e9b686045390b8e2240301825003f50ea37e2dce36a5f99edde2545914d33"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_2/sigmoid/metrics.json",
+      "bytes": 485,
+      "sha256": "26c5ce2a09eebab629f433de79d4337219ab1015f8372fb34fff03f0e6caab55"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "43bc134d2319cca056c2ab3cbc267169603ef64de030257785b6cc28a6654734"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_3/none/calibration_bins.csv",
+      "bytes": 349,
+      "sha256": "7bdb6d1a5209579ed9e04b30c283f46d924ac8c6d4935a09437b02e4d0bcba6b"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_3/none/group_metrics.csv",
+      "bytes": 7433,
+      "sha256": "469ec2fbfe1ae688f6cac98bb68c62ac1de48c56d585a72cfa83d5242c953d6f"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_3/none/metrics.json",
+      "bytes": 486,
+      "sha256": "435aed8c1e9bfbe1edce68f9146bb2f65ff30cefab879768d4412be5866968e8"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "0dcd8408cc67d04652c295a9359f16c5984faea5e3a382707a1b05c9138469be"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 348,
+      "sha256": "2cf565d1c6576486c787fc65f2431b20d8a12a2fb598a8d04ceb43a54359df65"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7419,
+      "sha256": "6024146b122317a6ebbf19bf11c61d3ae63ba96ca6b7cf170db9921ea4f00482"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_3/sigmoid/metrics.json",
+      "bytes": 486,
+      "sha256": "24fa405c367e3d4310b8491508a1d18d88739b2d63ecb9761f913bf83b6ac20e"
+    },
+    {
+      "path": "results/cv/boosting_1/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "09c10db191b8983d4acccc95ccab0fcdf6e749f0d55bae78088aee3445635c2d"
+    },
+    {
+      "path": "results/cv/cart_0/fold_1/none/calibration_bins.csv",
+      "bytes": 351,
+      "sha256": "0e7e0f5fe135194cef31c1774e1bee5233a6653c22131eb61f3da7cb9d2f3b18"
+    },
+    {
+      "path": "results/cv/cart_0/fold_1/none/group_metrics.csv",
+      "bytes": 7681,
+      "sha256": "33bc8b8148f2bc089fef2d57060778aab356e4fe7e687dbb9fbb74237162186a"
+    },
+    {
+      "path": "results/cv/cart_0/fold_1/none/metrics.json",
+      "bytes": 488,
+      "sha256": "02fbad50a76e7b2b0f1b57c7db297d4f593fd2262f05a6be383327dc2e37a522"
+    },
+    {
+      "path": "results/cv/cart_0/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "41802d7e7d99ecf0c5a6e8a88715f4d0056d4d1f0bd60855dce67ced155ac01b"
+    },
+    {
+      "path": "results/cv/cart_0/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 351,
+      "sha256": "6d90bd96cffe8bad4b145b90dd08d5c175667ca94741ccb4e067a24c6e5208e3"
+    },
+    {
+      "path": "results/cv/cart_0/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7665,
+      "sha256": "3be63c90594abc1c9a21320e42361c45ecc515124408a0af4433f92208762d14"
+    },
+    {
+      "path": "results/cv/cart_0/fold_1/sigmoid/metrics.json",
+      "bytes": 488,
+      "sha256": "72bfba0ac3c7a4bed876210122382fe3ef2779f79a4cd9ea11c51c299a2369ae"
+    },
+    {
+      "path": "results/cv/cart_0/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "9841ce557b2ec192714c4fa51c2120f988d8d5948b6492776f49496db7f0a20c"
+    },
+    {
+      "path": "results/cv/cart_0/fold_2/none/calibration_bins.csv",
+      "bytes": 347,
+      "sha256": "26b2a06b5bf75753acf9db781dfa2e11d83ae60b6ee9c37f75a0c871c6589914"
+    },
+    {
+      "path": "results/cv/cart_0/fold_2/none/group_metrics.csv",
+      "bytes": 7669,
+      "sha256": "e5ef12ddab6073d53e2836e72ea8d919a556aeccedb776c6b59b6ae66eec95b7"
+    },
+    {
+      "path": "results/cv/cart_0/fold_2/none/metrics.json",
+      "bytes": 487,
+      "sha256": "4cc05426a98b814c961f7482076c03e548a9ba0fc139145c02ef23f0b7c5ddda"
+    },
+    {
+      "path": "results/cv/cart_0/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "fd59e266952adcb39c134eebb2bdbd9440a6cc8d3f8cddc6a3aadf68a31b47cd"
+    },
+    {
+      "path": "results/cv/cart_0/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 352,
+      "sha256": "eb6848828f545d33bf1086b8b6772adf346c139c2f3b56b05d2a72f840026013"
+    },
+    {
+      "path": "results/cv/cart_0/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7657,
+      "sha256": "0c765e8a882b2f88a8e94b91397993614c114a604b31e9dc5fbc662714a64fc8"
+    },
+    {
+      "path": "results/cv/cart_0/fold_2/sigmoid/metrics.json",
+      "bytes": 486,
+      "sha256": "05a7190c584bbd8a75c03e41371545e598b7a1088fd13c5147cef99462da92fc"
+    },
+    {
+      "path": "results/cv/cart_0/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "6a451f9caea9c9facf88f24e3f25dae954ae63cb4f4eb51be74177a231e96a98"
+    },
+    {
+      "path": "results/cv/cart_0/fold_3/none/calibration_bins.csv",
+      "bytes": 347,
+      "sha256": "3acd09d1a4cfd88d2a52f433772f952cf31153e9ef6bfae8f2f848c8b74a5b08"
+    },
+    {
+      "path": "results/cv/cart_0/fold_3/none/group_metrics.csv",
+      "bytes": 7427,
+      "sha256": "af1b9fc096dde2a805fa5eb0e314549e9905f48d632451c400d253503cf1dd93"
+    },
+    {
+      "path": "results/cv/cart_0/fold_3/none/metrics.json",
+      "bytes": 487,
+      "sha256": "7ac79c93bbd10919255c70e9aaae91882f5dbfa2052c212dbdb93cf0d2edd7b3"
+    },
+    {
+      "path": "results/cv/cart_0/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "6caf9ed6c9df43dc19b20f1801d1744f247c44a78abd125b8dc091c327971572"
+    },
+    {
+      "path": "results/cv/cart_0/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 345,
+      "sha256": "48bf51112d0cf5a9455127a0f81e5e0580af96e46fdb9d718e4652744493cecb"
+    },
+    {
+      "path": "results/cv/cart_0/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7418,
+      "sha256": "4d3664f23e519a8e06161088384488b88be8fd2c0a54a63e8fbcfb261f9b7998"
+    },
+    {
+      "path": "results/cv/cart_0/fold_3/sigmoid/metrics.json",
+      "bytes": 488,
+      "sha256": "33107f401660d035e3a35a40bfa7fd795034ac79e156218c6b2df21ab7078cba"
+    },
+    {
+      "path": "results/cv/cart_0/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "3eb58bed45fae4cfd0aeb8f6bdda3abb9e22c35f8456bd868e000053d33cc990"
+    },
+    {
+      "path": "results/cv/cart_1/fold_1/none/calibration_bins.csv",
+      "bytes": 408,
+      "sha256": "2c70cc18ce0ca415eb34e0effc827c67edca5bf49a676a202ba65445faf40b49"
+    },
+    {
+      "path": "results/cv/cart_1/fold_1/none/group_metrics.csv",
+      "bytes": 7703,
+      "sha256": "1c7a421c80fdacbfe3fc6b88ad8d19ff493b15f60114344b7b832bcb8c357d3c"
+    },
+    {
+      "path": "results/cv/cart_1/fold_1/none/metrics.json",
+      "bytes": 485,
+      "sha256": "b5526b3ae317361d6465dda7d6aed1eb57da616f1fe9972f981d37b99d708617"
+    },
+    {
+      "path": "results/cv/cart_1/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "28d7e0ef5f14f7f2f889bffc17af9addcb42311179213634e05158dfb5dc8cc8"
+    },
+    {
+      "path": "results/cv/cart_1/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 407,
+      "sha256": "45d68475be1c9aaf97977adca1748d9aff54af977bd9d6ed59a45f323cdb35bc"
+    },
+    {
+      "path": "results/cv/cart_1/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7677,
+      "sha256": "9e5eeb1381948a08fa88582a8ba4f69ef90c9d65b931c4496ffd09940b3fa4ae"
+    },
+    {
+      "path": "results/cv/cart_1/fold_1/sigmoid/metrics.json",
+      "bytes": 486,
+      "sha256": "c7ec2c0707cfd512266b56cfe14097b300d9aa2fad7fb68514b43ea316a4915d"
+    },
+    {
+      "path": "results/cv/cart_1/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "00ce8e6d10fd8ade31dc0d872ab7e337a2c8073fe14ec70f9422308cc87fdaca"
+    },
+    {
+      "path": "results/cv/cart_1/fold_2/none/calibration_bins.csv",
+      "bytes": 342,
+      "sha256": "0254b3b981dbbf70c6b641664785d1dee4b22b044d62c6f5e62bbc7f70f06892"
+    },
+    {
+      "path": "results/cv/cart_1/fold_2/none/group_metrics.csv",
+      "bytes": 7627,
+      "sha256": "70f326ea2a3574a3414cbebdbe9fe1cfa819a9a0de15e614efe73171a83f395c"
+    },
+    {
+      "path": "results/cv/cart_1/fold_2/none/metrics.json",
+      "bytes": 485,
+      "sha256": "7e5e298b548cfec829e5afcce3bb5dd220a33d9ce4befc50fbb4b9de9e1c365d"
+    },
+    {
+      "path": "results/cv/cart_1/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 460,
+      "sha256": "5698193270c9d8c20972892df8443ec71c923cdf92af16f0e8f91c096a73f876"
+    },
+    {
+      "path": "results/cv/cart_1/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 349,
+      "sha256": "0e62af18ca6187a96b35a13fd73ab4fcb1057c9712a6690d9cf9efd28f8771e9"
+    },
+    {
+      "path": "results/cv/cart_1/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7629,
+      "sha256": "c3bbb96bf0237ac2eba3cf6c469bfb081a673e5ee860adb974f1804e61a2c83d"
+    },
+    {
+      "path": "results/cv/cart_1/fold_2/sigmoid/metrics.json",
+      "bytes": 488,
+      "sha256": "26464f1ef5cba75dcba8b23e822be713847c647aea535e8b90bc84a9f9badc74"
+    },
+    {
+      "path": "results/cv/cart_1/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "4ea8558d4dd660d907265e34f2de96be5d7546ed3a21ff93c961ba807ee1ef5c"
+    },
+    {
+      "path": "results/cv/cart_1/fold_3/none/calibration_bins.csv",
+      "bytes": 349,
+      "sha256": "8ca6bc62950083ba41b16a8f1c717a4cef0e6497ea80c389fbd24c83c59fd212"
+    },
+    {
+      "path": "results/cv/cart_1/fold_3/none/group_metrics.csv",
+      "bytes": 7449,
+      "sha256": "c811499559657d0a8aa051257965908ca99dbefaa5a21ae77c84076846e43a7f"
+    },
+    {
+      "path": "results/cv/cart_1/fold_3/none/metrics.json",
+      "bytes": 487,
+      "sha256": "bed9c22eecfe1b4795733a310d33bdec98f404415fd298fe46cb4f4b5eacb731"
+    },
+    {
+      "path": "results/cv/cart_1/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "f94fe046da00dbb33a11a9b2f0c0798b5f3fbc699d3cd71326056901e73dc730"
+    },
+    {
+      "path": "results/cv/cart_1/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 351,
+      "sha256": "b3c91c88498676551fb148f4da6c7c386e765d66c878be4ba4636f9c230730ba"
+    },
+    {
+      "path": "results/cv/cart_1/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7427,
+      "sha256": "ea25d24750a9ee0ac280501918f485859b10362493e593bc5a937bf41fed01a6"
+    },
+    {
+      "path": "results/cv/cart_1/fold_3/sigmoid/metrics.json",
+      "bytes": 487,
+      "sha256": "d46ad43b1fe6803312235e7f185dc38c2782f14ad6f3ed9d5a5161a11ba6c9d3"
+    },
+    {
+      "path": "results/cv/cart_1/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "e98bd57db660681b18c00194d67b12e2686f2f5bdd73123c5c3a21876081ac4e"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_1/none/calibration_bins.csv",
+      "bytes": 648,
+      "sha256": "b99df8281a76b9fa981c8f6984b17c95285fdad3d93722f059d1e527834b056b"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_1/none/group_metrics.csv",
+      "bytes": 7510,
+      "sha256": "fc040f5f26d08cd47bcd116760a1d81613b144fb106be4ad31afe302bdbd567b"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_1/none/metrics.json",
+      "bytes": 485,
+      "sha256": "b57c5efb4e73222b0088e97391aa7b9e835fe649cd5789263a58d2e2030c0d09"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "5613929c3755ab8bbf70aec5c14194ad5c6ad33be6c2313675251a1b87cd9faa"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 663,
+      "sha256": "9b1860acd0b4f241f45b72ea4c3998bf7755a948f328a19a6c7d91b7e8c98956"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7573,
+      "sha256": "c480acab907ca853f44103a53a1e992b7d2e171e8b2ae0380327a3a921c9c97d"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_1/sigmoid/metrics.json",
+      "bytes": 484,
+      "sha256": "d05ba4f284904859416575b6d1898e82a84f704a96c4d9863651ac486e26dcf0"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "3aca7ce5f48b4ef7d11a66e70bf376755ccf1b99ecc6702519b44e143891ae06"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_2/none/calibration_bins.csv",
+      "bytes": 688,
+      "sha256": "13c6dff15d1e2883823f485dfe5d5bc905415c04687799cf73fb1ef2cf02840b"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_2/none/group_metrics.csv",
+      "bytes": 7642,
+      "sha256": "7a924b7ef40e225a8dd290410c25158d63893368a6e1af91616d59fb1d110002"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_2/none/metrics.json",
+      "bytes": 486,
+      "sha256": "746ff013721bd97fa3dab098c5377730de1f1488ce55959a7018e0c2f9d05bdb"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "a3298579b94ad4c7b26b9b0b3e0f66b0439d819206f0c8d9904d9c0858894a35"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 700,
+      "sha256": "c68afc8fc9ee82c05c3f608c69d9d3a56f92d0bf6d1b11b793eb7a12d4ea8e7e"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7654,
+      "sha256": "f582e798afd95d7a1f2911525d9f576d900a3735255cc7b6abfeb391e4b012f4"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_2/sigmoid/metrics.json",
+      "bytes": 484,
+      "sha256": "5bc226ac899dcf66cbc801e8d6d85fa8de6cc65895cc10b6af639464e1bebdca"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "b8843488e13230589cc3c30aace2e852cc293b091ca5d3fd7e3d63169d2676ee"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_3/none/calibration_bins.csv",
+      "bytes": 666,
+      "sha256": "f9538d5446fa9236dfae6c27096d0cab0c016efb34a34ff8061334c76743c1d3"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_3/none/group_metrics.csv",
+      "bytes": 7473,
+      "sha256": "c8882077fb4752d17491f258eb5ea80b1c36f24169d177ffe5a3cd3c3cf11f09"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_3/none/metrics.json",
+      "bytes": 486,
+      "sha256": "871df8b4228389b8e53a1389840d8f37fbcf3fb8fa681503772a2fc532ebb26c"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "b5cce54a2db61f578a7818d7a8a01ab842ca84ca2ced36f97d1f92814dce779d"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 659,
+      "sha256": "77276e6ae94aaf8f746c29a97a5b9fbb31cbe93f095e92bbad961248bd4b6360"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7477,
+      "sha256": "26746eee73c0c6e7ecc3a68ec43ab4bb9c90a5d1b478a12bfc65fd4e100dda98"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_3/sigmoid/metrics.json",
+      "bytes": 489,
+      "sha256": "dc8c22b689abe64afc72cffbcffe27a8f1354f500c7afc47ab2c121f98ded35d"
+    },
+    {
+      "path": "results/cv/logistic_0/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "2508524a93b79e8d0deed10d84e8bf36795a9511dc4817cfaba7a81031488d34"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_1/none/calibration_bins.csv",
+      "bytes": 633,
+      "sha256": "4700e53caf73f743161be3ad13c03c7720778acfbdd636d62a5032d0b27e07ac"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_1/none/group_metrics.csv",
+      "bytes": 7470,
+      "sha256": "d6e38d0cd7aec91cf02274f835dcea5a1dcb0a80ee70ad1286ca9b24ffb28186"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_1/none/metrics.json",
+      "bytes": 487,
+      "sha256": "964b44f67f3248f97db7526afaefd2c987c0a9a205c0e3888872487f73f3cf3b"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 444,
+      "sha256": "06f36e4507e5c648778029299a147e848059c7d36ac5a947703823f6ef5379c7"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 634,
+      "sha256": "33607695a0e29dace47c8c2b33db6c93a195987d7cc7593d617ecddb29435e94"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7573,
+      "sha256": "0ba097b71b265d36df57478eab1464c4d017aeb1b1c2e2440f7bbe7e03c9b38c"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_1/sigmoid/metrics.json",
+      "bytes": 488,
+      "sha256": "909a7989d0d073dd3c85fb429a5a83832cc44689de73c4caf34d7f7f9bc3d344"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "e3d298c58cb4a29d05fd59b96de637773bfeb793f6a9f55de3675d38cad242f0"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_2/none/calibration_bins.csv",
+      "bytes": 648,
+      "sha256": "d7d31a585c35079d8a241c226f7a63ca8d4e81d2200cbde8cfbf2cfc8fd965af"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_2/none/group_metrics.csv",
+      "bytes": 7648,
+      "sha256": "f036196e5579c9f75d4fd90a383a047a4fbda919055a92166e9055277e4b6d1a"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_2/none/metrics.json",
+      "bytes": 487,
+      "sha256": "d0914a5c7502a9049be5d04f44a8411a27c07996a05d2fea72f2102a88335418"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "b1b24020437421515f9fd4e9d079d3c6c263a030e60b5c0f5f8d4df889b429fd"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 671,
+      "sha256": "453908dbb89e5f08a04c3348ed5b3a195ade515fb3c7abb8d79f6ce77b48cbd4"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7640,
+      "sha256": "4c93707fc8d5d14cb70c1523831c39673d273bb3de4404bd9f4c7b6104ee724e"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_2/sigmoid/metrics.json",
+      "bytes": 487,
+      "sha256": "d79031d8e3d005cc77e420fe518e0d69a856f4999a9beeaab8024d5f07734e86"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "c06c8425290c5a40ab7a441e29a529a6f4f1d040b2a9932ce11992ab3621bf40"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_3/none/calibration_bins.csv",
+      "bytes": 633,
+      "sha256": "4aaef2cd8d7f45793ecffc5f669e58045bc5a6fd18ba9a8c6ea323cb0b9141b2"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_3/none/group_metrics.csv",
+      "bytes": 7429,
+      "sha256": "617261e3e6bf4b9c8f9fb768dd8dd97b8aea3d7e2257f5fc15c826b671dac386"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_3/none/metrics.json",
+      "bytes": 487,
+      "sha256": "161c4a9790cec0ded48f77908002a77049eabf66ecc8d128a735be356a1fa3ab"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "060c76d0dbc9dc448dd7f609b3d6e9f25bfdbc1a84fa9dd02746d09c0dff22cb"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 633,
+      "sha256": "77a09b0da166c02b30dc09ba0c308cfe0a9470a1d10614de3ce1cdaf46b61d48"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7443,
+      "sha256": "90fea6467859e955fc1612eeb5233c5b1104697dc57cddc15814501555fafcb5"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_3/sigmoid/metrics.json",
+      "bytes": 488,
+      "sha256": "2c24af5c89462a769ec5912261fe5761f6981b92deef3599aec85760c70456b6"
+    },
+    {
+      "path": "results/cv/logistic_1/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "b31659cf4b7c759233a1df96d4d3d292054e48b3ec8151861db41d2d7e855a54"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_1/none/calibration_bins.csv",
+      "bytes": 326,
+      "sha256": "2930fde30352074a7e5c9897dcd900b309995b4869d0b8c74ee1c59c68107a8c"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_1/none/group_metrics.csv",
+      "bytes": 7691,
+      "sha256": "37ea6aee86bfd1b83f4cc9d5fa555299923af2f4b519fd925623b5791438ca1f"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_1/none/metrics.json",
+      "bytes": 487,
+      "sha256": "0600391d257cf177f34135b03b1c74f0a628cb9b8662edcf44ecba495415f07c"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 418,
+      "sha256": "16b1002564c990c3e9deb3a95384730f77fc98c090bfba8d5e16efdf51357741"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 309,
+      "sha256": "b8b380af7a1224a2f2a35ef9f19d5e750ead66d9cff7cc1754f5fcae817eb9a7"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7696,
+      "sha256": "fd5ec06173854c86638080181635549c1ce090f1356f363463fc46a41a07053e"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_1/sigmoid/metrics.json",
+      "bytes": 486,
+      "sha256": "4dd574b30b04a5fcab957af9e3bf843cedb9ae7c85b1e1c95b2a9f112eb233df"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "73fc93b75da232c85d2628cb0c8654a0d7dcaebec4afe2978584a90a04d2884a"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_2/none/calibration_bins.csv",
+      "bytes": 678,
+      "sha256": "76a73ab3bedea77812033386886fa6631b3b743bd3418358437750963290bccb"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_2/none/group_metrics.csv",
+      "bytes": 7624,
+      "sha256": "f8cdac0bbfe031648df2635facbad7b4d888afebe55318a6fe1dbd839a16baf0"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_2/none/metrics.json",
+      "bytes": 486,
+      "sha256": "70df46e1b53d773f3ec606ffd6e163a35451565062a3474183d72782da8bb229"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "98af192ce30a3ea42c6cf1f8cce86ba1c272d984cfa80e847b05c000db77a62d"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 651,
+      "sha256": "4cfee5a942316eadd0dd5f2b834f515cb53a9c037aace7195db4169fec0fdd79"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7635,
+      "sha256": "f8a4ab06ce92e0a39a052643efeda07019e3e88e54132389e4fa7256b828058e"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_2/sigmoid/metrics.json",
+      "bytes": 487,
+      "sha256": "f6f2001f26b583475255e82d54d77a235e5f39356caf453fa94461873011c826"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "a88eaf638f8e19ce49e8a8c7c8b8b58b07cc1714a7b2b7d849e5bd5bab3defdc"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_3/none/calibration_bins.csv",
+      "bytes": 666,
+      "sha256": "35269ef7b2a0be721fcf30390aac8c5049fbf99d4c0e7e3551c74aa5ed695b42"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_3/none/group_metrics.csv",
+      "bytes": 7457,
+      "sha256": "f4a3759d81c7dfd738feb4d414c0d9c20f6421ab4dee92017a9591a1a762ae30"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_3/none/metrics.json",
+      "bytes": 486,
+      "sha256": "391af0ddc1ab9f328053264f94f0bafc89cb33c0ad3cf21c071ecbf7ff1b4834"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "2bf2489fff03401ae8c6407f43971c9ded7cd8b2b47a584afcee5659123427dc"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 659,
+      "sha256": "e7414eacde9c088aaa1be23bf381532ef72b4b7fcde2aae23e96bf1963fbb3ef"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7447,
+      "sha256": "e8e145f72deb17ad0a03a907b34185c4842f6e76d63d1616a93ea17f2100f65a"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_3/sigmoid/metrics.json",
+      "bytes": 487,
+      "sha256": "8b5fdac116db47ad67ac17b20b4956e6848d98d95e59e28eab44ead2867d132e"
+    },
+    {
+      "path": "results/cv/mlp_0/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "d40cff331a8ca511f2ce7a0d640b9c1bc7105534eaaf20852c29ccb4aba93e55"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_1/none/calibration_bins.csv",
+      "bytes": 525,
+      "sha256": "48955b151c8f9a834c3fdf72ca6e86f1345d989165ccc6768bcfbb737b922666"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_1/none/group_metrics.csv",
+      "bytes": 7682,
+      "sha256": "ab47cd10766227afbb9cb662a2e78c9e93db8083aa8487e6231ccc7a16478180"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_1/none/metrics.json",
+      "bytes": 485,
+      "sha256": "99574d517a9f5242530afe01e20bcf45152ad2cf98ee7f98e9cac3d2b2421cd5"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 418,
+      "sha256": "16b1002564c990c3e9deb3a95384730f77fc98c090bfba8d5e16efdf51357741"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 503,
+      "sha256": "b7f842842b3aa91f6c1589fd122d867a217a695f960f4fc93d4d2832d8f9177e"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7687,
+      "sha256": "d4b3620962a2d740355a6e5d42a26ab5b280664c86c1131c1d74197e3a17e206"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_1/sigmoid/metrics.json",
+      "bytes": 484,
+      "sha256": "d2af878666868fec1ff5b219fc71850675a705af7013d88a9d3fc535d0e10a10"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 447,
+      "sha256": "b953ac543c99d9cf3aea7cb14e4a7aa98fd05492358ed8015c272b1e3ca312b2"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_2/none/calibration_bins.csv",
+      "bytes": 671,
+      "sha256": "ac340b2690d29a437dc7e6b482116da08cb1671db374e48377837a9abb43ea4a"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_2/none/group_metrics.csv",
+      "bytes": 7646,
+      "sha256": "956ceadf8a8dd7a12cb2a21d662f3f260ce7396f7d6d7d64e93b7403a70dbda4"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_2/none/metrics.json",
+      "bytes": 487,
+      "sha256": "ff6408dd5251e70559a76f5fd470954ceddcf786f1cf12190b4cbbd41942dcc8"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "df8b74d85b612c0fc6aa3dd9581862a9dfb101055769c440cee50a58a69cd23c"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 647,
+      "sha256": "b23c684d5dd5d4b7442b04d7aff29f0dd04ced61211940c3d872295741247dee"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7637,
+      "sha256": "bfb65eebb50072a5f1103652192e02d00bc0c4be227d16dc412513c45a0dc283"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_2/sigmoid/metrics.json",
+      "bytes": 488,
+      "sha256": "f5e84035fe42adfa8763f7071bb83f9d6862da359e0457f1fd839b2d18893d99"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "b70f1b74dbea23773773787ef6a51209a2761cb9b72e035c0aeb7c850c8afdef"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_3/none/calibration_bins.csv",
+      "bytes": 683,
+      "sha256": "3236ffd6acc62fe13eed6654ea1019b95207caed4e1deefe7b1857b876b9df0e"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_3/none/group_metrics.csv",
+      "bytes": 7448,
+      "sha256": "0b8f0169a0e6e7bfea229be6a30f006aa7578167d8e8f64938f31874d7831f23"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_3/none/metrics.json",
+      "bytes": 486,
+      "sha256": "c29f9308206a4f6e397a563acf9b9d6cd08bac21600d833563efa36b00b3f1ad"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "d6978ff91d4cc015dd5638a7c55eb1c2a00ab535c53a3290942b5daed3574140"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 677,
+      "sha256": "e02705ee8103e2fab4ca761eef521cb1292bb9f4aeb899db486f78a2d131d60e"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7445,
+      "sha256": "2300dacd329276df03caab704479beaa4daf1c8010215f9e4c6167a04efdc0de"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_3/sigmoid/metrics.json",
+      "bytes": 486,
+      "sha256": "ee18680ee3b77afb16978d41cde3e879d9cb38034aac2e21c8cea69b1fc1ae5e"
+    },
+    {
+      "path": "results/cv/mlp_1/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "2bdbdff316766ae6acddfc40a16aa59a3499379a5fe9f98081026a194e425985"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_1/none/calibration_bins.csv",
+      "bytes": 628,
+      "sha256": "fa0d2f1bb2a63e7f14c5a867237082b25d256a300bfdb76f9cc14585ee1a5302"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_1/none/group_metrics.csv",
+      "bytes": 7628,
+      "sha256": "2426d92faf0fea9989502f231f4d4661cdfec408df94b12c6b98a9f449b1626e"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_1/none/metrics.json",
+      "bytes": 486,
+      "sha256": "9eb84a5fcc2093169d7442001da2f9bea8f969c244091a91c5ac4a7b6c34a525"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "251c37a0d3d8a451118d5283dc88c61a08719c94460d9e5eda43465068f4f9b2"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 644,
+      "sha256": "1e96453410264bce2a75d380056b84906695e5b19351c5af9767d6adb8d4ce0b"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7620,
+      "sha256": "bbca962bb592063f3fa67c4b3d9579e252a3fe6c31514879c57ffb0a270dee03"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_1/sigmoid/metrics.json",
+      "bytes": 487,
+      "sha256": "69b6ea5405d6982432d6b6bd2760912a09d666fc13c0466833f26be9d11d3032"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "0466fa2e14095f772c3868be1b87f15033b74adb633ff7f37dbf89e1af661184"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_2/none/calibration_bins.csv",
+      "bytes": 627,
+      "sha256": "beb3b558c18caaeeea0eb77e29b0cb2c0fb0e98b5ea5ac472623594913280763"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_2/none/group_metrics.csv",
+      "bytes": 7624,
+      "sha256": "76684271c6e6f97d4474552e1115aa929fd1f8dabb31844036cfaf252021398d"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_2/none/metrics.json",
+      "bytes": 489,
+      "sha256": "6473663fccd7efea7fc1a6fc012935a25af6088911c1c316ec7e021716539dbc"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "1913f0b3702aff84b11c8cacb7bbd87c3a54d0fc9f462693419f43e7ee6db39b"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 645,
+      "sha256": "ab956d5c5c0e46ed59e78a332c400e53f7d4548e6f3cd358ffef279b73d9f513"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7630,
+      "sha256": "a771352f245058a3a412e3268a5a2b53d89e9d934f4c008f341de0a6b86ed463"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_2/sigmoid/metrics.json",
+      "bytes": 486,
+      "sha256": "47e3df68ff46d8307d690fa3ab76441dd464be4867c90f6ce88318faef7da85b"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "3798ac4e93d27b7829ef6be9c762dcac6f31a382c7b5b41dcd96aa1b20694ba5"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_3/none/calibration_bins.csv",
+      "bytes": 629,
+      "sha256": "50ef30f50799922f696d4844f0c30755583ccf959848eb7680c9c891f9d80a23"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_3/none/group_metrics.csv",
+      "bytes": 7440,
+      "sha256": "d5b63dbfe04c775cc8942f09fa35789bd37a4e59583ddef070b88d6d17678ffd"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_3/none/metrics.json",
+      "bytes": 483,
+      "sha256": "bbdd9a0645c12272f9c761af15ace99d7b8a717ce3e1bf04e00853b2e275aa05"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "6e4efc4202ab29aa05d26c510d3a633525288734e16dfcbe7609d3421252ad17"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 656,
+      "sha256": "8a3612549749de107fd37a60d3d5e3537eae4acd8d43ea5f5adc796051c67209"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7418,
+      "sha256": "eefe2fcc7c01518603d7578b85c1811d569a53720b5a6855e34a7d7314b0933d"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_3/sigmoid/metrics.json",
+      "bytes": 487,
+      "sha256": "a7cd72359a93554d1eb09a59503cef79dc3bb84b8ec507df929ed7d7cfbe1590"
+    },
+    {
+      "path": "results/cv/random_forest_0/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "503bd4dd2d7d193e8e6a7e44d2e1b639bb52d2900045db663bf0a44eea11119b"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_1/none/calibration_bins.csv",
+      "bytes": 569,
+      "sha256": "004ca2a73ae9bcbdf607e67ad5a597dbdb04db2d31a6a9327dd1b4547f3ae633"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_1/none/group_metrics.csv",
+      "bytes": 7697,
+      "sha256": "f22b21988cc35283dfc52c758672b44753095ea56e94fbe6f3aaae66846e6404"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_1/none/metrics.json",
+      "bytes": 487,
+      "sha256": "fc383ac56723943a2661674b52760094b5f1231ffb9f3167f82517825abe4900"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_1/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "e3bc47fe934fe45ac67587427bfba63a9e7714c546f46f87cf3bb8c78f2c32d8"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_1/sigmoid/calibration_bins.csv",
+      "bytes": 571,
+      "sha256": "48f8201e103ffcf1ee1a15486b546a86e2ceab09b82c3e846fe49f0ad2219500"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_1/sigmoid/group_metrics.csv",
+      "bytes": 7700,
+      "sha256": "0d5f231b99e651b8686c1d187174af61aba6c5a93654ec0a2338f3d475d712cd"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_1/sigmoid/metrics.json",
+      "bytes": 485,
+      "sha256": "cd13c7ad4e832962cfb611754bec2c7f423500f93d280d3e626029a820437f6c"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_1/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "067e149a73b98c2512d495f131402c9a73ec9ad7db5e26153c24d4738cfd32be"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_2/none/calibration_bins.csv",
+      "bytes": 603,
+      "sha256": "62e08461a3873fe96311a1e6c22cd53ad6cd087fde12ebb771f285e38e63570c"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_2/none/group_metrics.csv",
+      "bytes": 7628,
+      "sha256": "bf8a45781b10038510caebc6ae3e1cb3befc93e094fc31df2d1ab1a40f01ecde"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_2/none/metrics.json",
+      "bytes": 484,
+      "sha256": "58f812dfe4c538fb34d2a9df896dfaf6d84056abadd38f444772ad57cb674b23"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_2/none/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "c385a005acd911c4ec9266b9c8c7630fcd34a2624c8b95ba5079a2539083c84b"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_2/sigmoid/calibration_bins.csv",
+      "bytes": 627,
+      "sha256": "64c4ef65abdda681a4b480988307d9050fc98495c8b79132f0a656978dddc178"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_2/sigmoid/group_metrics.csv",
+      "bytes": 7640,
+      "sha256": "ae59ad3a1f4bbd47850bf8a68bb79bacf8b9a00cab10e92d2f1eaca115f1061c"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_2/sigmoid/metrics.json",
+      "bytes": 485,
+      "sha256": "510e60054492470ede8989c23219f6d76433543637f6c9237a9a3414712c2080"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_2/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "9c37243984b45e7b45f9a182a820f761d09f40e20ac93fc0cfd1a2f452b78fab"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_3/none/calibration_bins.csv",
+      "bytes": 647,
+      "sha256": "9fadd553f1e86c10ca27f82cfee5d7873cec64873a6d165a253ec6a2fe90c225"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_3/none/group_metrics.csv",
+      "bytes": 7464,
+      "sha256": "f5a70721b993c2e5a40740065d4dccd9d42b72472ceca5a70b689cfdc8196e46"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_3/none/metrics.json",
+      "bytes": 488,
+      "sha256": "2da20966666c4f4acc40a21c85d96813651585d5b995adb17f44d77adff07040"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_3/none/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "68297d689e7b96d2164556e761440a6d142c3c671dd9bca75fddd9951111705b"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_3/sigmoid/calibration_bins.csv",
+      "bytes": 668,
+      "sha256": "f92da294dd113181527795523a3afa7cef239aab6ca08a382d5541e146a16a88"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_3/sigmoid/group_metrics.csv",
+      "bytes": 7429,
+      "sha256": "b47bb0191fe365f107f2a0a4d5b67022688185c4a63b33d97f1824214a3dff5d"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_3/sigmoid/metrics.json",
+      "bytes": 489,
+      "sha256": "d5011e01fb2091dd5c1639c3d8c72174aab67b57b01bcce44cd22c8f45335c94"
+    },
+    {
+      "path": "results/cv/random_forest_1/fold_3/sigmoid/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "b26241d3bf1563d1adc4a508175d1e1e0be7c4fe985a53abee0c7ddebd418fc4"
+    },
+    {
+      "path": "results/cv_scores.csv",
+      "bytes": 7385,
+      "sha256": "216a5d300fe2bd0c09bc09f28d8409a568c36f4718a53f9720b70ed5d99a476a"
+    },
+    {
+      "path": "results/cv_summary.csv",
+      "bytes": 1171,
+      "sha256": "a463de13181e3e660ca191650da92d4f12413d4e196753c0e0d466c1eb7aa934"
+    },
+    {
+      "path": "results/eligibility_audit_2025.json",
+      "bytes": 228,
+      "sha256": "20b0ce96bce59e9258b2e7c97cb5496ef5e629c31ed8d955c95e04ab24afcb06"
+    },
+    {
+      "path": "results/environment.json",
+      "bytes": 89,
+      "sha256": "bf703b188b32307aa1807fc5301f29e6f91f32ebd3daee7706d97e40156f958b"
+    },
+    {
+      "path": "results/input_checksums.json",
+      "bytes": 234,
+      "sha256": "0b956c55f9872736e30bcf4ef8c850df4553e2c40c645044e09ada8513ae5d0d"
+    },
+    {
+      "path": "results/paired_bootstrap.json",
+      "bytes": 3555,
+      "sha256": "4b700528769333d4e355e3e7f30f156efd9320038b0416517ebb81e4b22d815a"
+    },
+    {
+      "path": "results/rf_vs_boosting_bootstrap.json",
+      "bytes": 1056,
+      "sha256": "b9b99ff9a78002317c3f4f7d68ddeb760ee788b8611405cbb468dd29e899f0a6"
+    },
+    {
+      "path": "results/seed_stability/123/calibration_bins.csv",
+      "bytes": 631,
+      "sha256": "a10e36441f20f41f463966f9d29978102d08fb40da745816c88fa885c7c350e6"
+    },
+    {
+      "path": "results/seed_stability/123/group_metrics.csv",
+      "bytes": 8353,
+      "sha256": "9feeda38a28fb4b5cf25ae76c3ae2a9e2c2d68de61e19cd499eb9027027fa9f6"
+    },
+    {
+      "path": "results/seed_stability/123/metrics.json",
+      "bytes": 488,
+      "sha256": "37cf9de38ab835f7c353a17c003ef0c6f0f89bc0ce4a388d493dc530024684ad"
+    },
+    {
+      "path": "results/seed_stability/123/probability_requirement_diagnostics.json",
+      "bytes": 461,
+      "sha256": "f4894ad84e48683e7df59e7158852254cc7b13248def8cbaed9babd08c3362ca"
+    },
+    {
+      "path": "results/seed_stability/17/calibration_bins.csv",
+      "bytes": 630,
+      "sha256": "bdf561607120c0d00e4d40be6413ce05cd3567205fe7b34f178307aaaff6c823"
+    },
+    {
+      "path": "results/seed_stability/17/group_metrics.csv",
+      "bytes": 8407,
+      "sha256": "3223f11398341cefe32d0c0528c7f399717983c81a28f8079fb3613379c86592"
+    },
+    {
+      "path": "results/seed_stability/17/metrics.json",
+      "bytes": 489,
+      "sha256": "f63876a50bb6b4f74f53ce835fe6defc2574a4c623d351567f4c970381056433"
+    },
+    {
+      "path": "results/seed_stability/17/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "c5a5cb58ead31117310c5c55cad341efdaf3068da02fdd6f4d56ec91a022d7b2"
+    },
+    {
+      "path": "results/seed_stability.csv",
+      "bytes": 408,
+      "sha256": "118afe7671ed04c946f3e4b357c49553cd8745e8ba6faddc4be72f4ae3f1a69d"
+    },
+    {
+      "path": "results/selection.json",
+      "bytes": 150,
+      "sha256": "793dbd10ab126fc50c9dc485cb8e6883a39c8201fd440febbf00b2a69226bbfb"
+    },
+    {
+      "path": "results/validation/baseline_constant/calibration_bins.csv",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "path": "results/validation/baseline_constant/group_metrics.csv",
+      "bytes": 7390,
+      "sha256": "99b883e3a7fa0bffc584b74fad7d52c9f748946ecd8982d3466e576e1040da76"
+    },
+    {
+      "path": "results/validation/baseline_constant/metrics.json",
+      "bytes": 457,
+      "sha256": "b1c39686608e36caac480a18a444f6b36145911daf229a475010a7c25a619ac7"
+    },
+    {
+      "path": "results/validation/baseline_constant/model.joblib",
+      "bytes": 762220,
+      "sha256": "f987443db39b927f4c23ceb0240fc270b0a9a92f13782936e6046835dbcd5173"
+    },
+    {
+      "path": "results/validation/baseline_constant/probability_requirement_diagnostics.json",
+      "bytes": 400,
+      "sha256": "4559df3ac78b8f4d6e2c11e85d5bb789711cae83225a54ae1a08f93edbd9e779"
+    },
+    {
+      "path": "results/validation/baseline_empirical/calibration_bins.csv",
+      "bytes": 635,
+      "sha256": "4b319ea27c216e566abd87a36aade63ca5a50f56a313a42e249608d0c144a951"
+    },
+    {
+      "path": "results/validation/baseline_empirical/group_metrics.csv",
+      "bytes": 8410,
+      "sha256": "7b09b4e35be0d87b3396993529fc12d88c23e8d92eb07c3691fb5f35a29c8816"
+    },
+    {
+      "path": "results/validation/baseline_empirical/metrics.json",
+      "bytes": 488,
+      "sha256": "334a46a87c3ea30d3f9344ef2b25834aa3f044489fd424fe7cbde78d961bd34b"
+    },
+    {
+      "path": "results/validation/baseline_empirical/model.joblib",
+      "bytes": 762220,
+      "sha256": "21889909b1c2c57e655074d8a1dafe51f1763573195dca214b718c3935edb405"
+    },
+    {
+      "path": "results/validation/baseline_empirical/predictions.csv.gz",
+      "bytes": 1042555,
+      "sha256": "d6a1f62cc99a33a013214813264ed522cadf0c27eafe48024353a81fd1c32f5f"
+    },
+    {
+      "path": "results/validation/baseline_empirical/probability_requirement_diagnostics.json",
+      "bytes": 460,
+      "sha256": "4038c9d9b9a0c1270eacf6607b5ac31b04d6b699171341d49ff847e65b31b001"
+    },
+    {
+      "path": "results/validation/boosting/calibration_bins.csv",
+      "bytes": 420,
+      "sha256": "18609b6201db76cfdae16ebc813ccb5d76810616568eeea7bc2d3f39f045726f"
+    },
+    {
+      "path": "results/validation/boosting/group_metrics.csv",
+      "bytes": 8391,
+      "sha256": "6c43c97b5b4d9d08eee2a9892ecd764d89f1c5c77fa0ee3012ea84338035390a"
+    },
+    {
+      "path": "results/validation/boosting/metrics.json",
+      "bytes": 484,
+      "sha256": "a3406030c63dc3344fa09be35732d62e1bceca5adc02b9f151c8b3c35f3e920f"
+    },
+    {
+      "path": "results/validation/boosting/model.joblib",
+      "bytes": 148932,
+      "sha256": "aee4549dcf18abaefdb0b857227a6766f69ff40535a527df1c9b9d2998cf0e0c"
+    },
+    {
+      "path": "results/validation/boosting/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "08fd2c8a83ea4d72c9fdf434c4e2e10853a8e1cad1a03271f4df0a4e0373e8a4"
+    },
+    {
+      "path": "results/validation/cart/calibration_bins.csv",
+      "bytes": 348,
+      "sha256": "0b5d804697552ce7cb16c74948c2c1d0ec8f91541354ef43690617be758380d1"
+    },
+    {
+      "path": "results/validation/cart/group_metrics.csv",
+      "bytes": 8383,
+      "sha256": "f425d0f743977eb4156ce320b00e101a7d475918007b9c61ee0c36d726f317d3"
+    },
+    {
+      "path": "results/validation/cart/metrics.json",
+      "bytes": 488,
+      "sha256": "8c84d8b934462e694d0f06efa749368b38dc3d0002888bdc1d8151095cb7dd0f"
+    },
+    {
+      "path": "results/validation/cart/model.joblib",
+      "bytes": 11755,
+      "sha256": "3e09ded01002a50ae1dd95e4ebfb76f77db0b93a20a95f7bd07cf6c54629e963"
+    },
+    {
+      "path": "results/validation/cart/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "77ecf50d4c09ff23be2acb862849804dd83ea8f0472108895b247edd47f9c927"
+    },
+    {
+      "path": "results/validation/logistic/calibration_bins.csv",
+      "bytes": 676,
+      "sha256": "ca01b7f974fa2915cb9848a6b27a9ac55a2a6b3a850b6161e162504aed125edb"
+    },
+    {
+      "path": "results/validation/logistic/group_metrics.csv",
+      "bytes": 8332,
+      "sha256": "2e87cdb17315118737524c3f5bdaa9604e3311cd9e2155c7298d0f8fcd796348"
+    },
+    {
+      "path": "results/validation/logistic/metrics.json",
+      "bytes": 488,
+      "sha256": "92f4d0f8e73dd8638e235988429c3e0f92698e86589a8077279becbb18f1c743"
+    },
+    {
+      "path": "results/validation/logistic/model.joblib",
+      "bytes": 8257,
+      "sha256": "b1226864ced2b18c0496df32549d8803b98daa1d632cb4f2594f97577d11efaf"
+    },
+    {
+      "path": "results/validation/logistic/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "3281f89c891d6b8df4854d555171d9e46001c7a3a95b22e76695accfbd1bea81"
+    },
+    {
+      "path": "results/validation/mlp/calibration_bins.csv",
+      "bytes": 685,
+      "sha256": "deb4f35d207ee1e5170a23cc76cc8fe7d1eaadd1f68318244b1b4f7f45e3dc40"
+    },
+    {
+      "path": "results/validation/mlp/group_metrics.csv",
+      "bytes": 8375,
+      "sha256": "8ab00681b6ae7521ae2af41baace518e1373045ce0bce16e686a7ccfdc66203c"
+    },
+    {
+      "path": "results/validation/mlp/metrics.json",
+      "bytes": 487,
+      "sha256": "a557e6fb39225453af49aeb2848be7a47d11f9bd6e52d8ef902d3768c93f011f"
+    },
+    {
+      "path": "results/validation/mlp/model.joblib",
+      "bytes": 279489,
+      "sha256": "e7659d83762bbe8a42b62d63162dfc42b0fa7882979ec1ea32dffefc9c522ede"
+    },
+    {
+      "path": "results/validation/mlp/probability_requirement_diagnostics.json",
+      "bytes": 463,
+      "sha256": "457c8700be882e365fc2fab2d7f4c872c0c5490fef355685cf2ef110b3ae58e9"
+    },
+    {
+      "path": "results/validation/random_forest/calibration_bins.csv",
+      "bytes": 633,
+      "sha256": "b943ed43393a01b2673a402e291cf6cf50050fcfa03f6b209dcc970fb61e4d20"
+    },
+    {
+      "path": "results/validation/random_forest/group_metrics.csv",
+      "bytes": 8358,
+      "sha256": "e778ad784a4cc508ce78bfc73b4f2bad4bac2884437e38777380c8e008e97d5c"
+    },
+    {
+      "path": "results/validation/random_forest/metrics.json",
+      "bytes": 488,
+      "sha256": "1ef23c966bbabc9b6676a23d0126f5c0c786c51ca99e9d23d34d742c0e9a4f2e"
+    },
+    {
+      "path": "results/validation/random_forest/model.joblib",
+      "bytes": 5851266,
+      "sha256": "8131e101fcf96648bfae7657df4287690ebfbf502bafc0692fcc055d1c74a37d"
+    },
+    {
+      "path": "results/validation/random_forest/predictions.csv.gz",
+      "bytes": 1414138,
+      "sha256": "3c65decfb94391ffc14d1b425edf445dc89f256b6b08f5b805b38a0dd48922d2"
+    },
+    {
+      "path": "results/validation/random_forest/probability_requirement_diagnostics.json",
+      "bytes": 462,
+      "sha256": "8640cb3247c089a8425eb90bd1d352b69b92342160af5225bcb12a0bc86514a3"
+    },
+    {
+      "path": "results/validation_comparison.csv",
+      "bytes": 800,
+      "sha256": "b33dfe1b55250274717e9db6b5139f64f26f463a338616d07cc74d8dcd3e4d79"
+    },
+    {
+      "path": "run_modeling.py",
+      "bytes": 150,
+      "sha256": "32d801032e04175c90082c519282db8ea87ba7e52b7711e8ec1c2c15069edeff"
+    },
+    {
+      "path": "test_handoff.py",
+      "bytes": 1804,
+      "sha256": "ee95a2b078dcd16761aad8b5eab54639c36ec835983db08d9d9667ff6d872455"
+    },
+    {
+      "path": "test_modeling.py",
+      "bytes": 4200,
+      "sha256": "46d9a90226d925a9e7c1d38c5d7ee28f50667e5d4384b89941b41aeccf2b97dc"
+    },
+    {
+      "path": "write_completion_report.py",
+      "bytes": 10846,
+      "sha256": "c2754d4a0e4496f7100ffd17fc73984835bc2519570ffeeca92e3dce7e672324"
+    },
+    {
+      "path": "write_results_report.py",
+      "bytes": 12132,
+      "sha256": "f0f45d34cf7e028095d4456f12e2af2b21b1301917103977fbe2ca96c154ef79"
+    }
+  ]
+}

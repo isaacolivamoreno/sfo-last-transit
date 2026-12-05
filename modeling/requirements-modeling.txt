@@ -1,0 +1,6 @@
+# Additional dependencies for modeling; install only after reviewing the code.
+# MLP sample_weight in partial_fit requires scikit-learn >= 1.7.
+pandas>=2.2,<4
+numpy>=1.26,<3
+scikit-learn>=1.7,<2
+joblib>=1.3,<2
