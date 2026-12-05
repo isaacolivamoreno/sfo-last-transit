@@ -1,0 +1,13 @@
+{
+  "predictor.py": "8f73a6ab7b2796058944998e5d09cc3fa3e8ab60e324d42990bcdb508906c7b6",
+  "requirements.txt": "995d821cd1c4889a1e6f48090ccc6b587774fe51f3ad9699b070eaaea2a3d00c",
+  "catch_model.py": "9faa471a3eddc9ca0174f943679facf51150d359829a2dfa825b6ab1ccb7d37c",
+  "model.joblib": "be5109953be6051478279410d48ba0462d43ea912e6ebc9905e452838c16b34e",
+  "RELIABILITY_NOTES.md": "e51d7b07f31a3a0cc9046c022fa034a1016df2476156a5a37a2cc33fa6cc5b81",
+  "README.md": "ba094b4a02561b88c3aa4c1abf8ad7745cfbff9eee06c8d9fe99e13246c220af",
+  "example_output.csv": "a900ac0764af9e82d2feb42c1e9cbe56395aab6da61772c2ad2363de9c8e2748",
+  "acceptance_checks.json": "d0b435efd8a501fc836b76f451ea184826002c9d654a5eaa10df63084aa4f649",
+  "manifest.json": "990252da23a697a8333d419784c69165f8a41c539e0583592dc5efedd5dfa580",
+  "example_input.csv": "5103c3e7bb824915cab21a187faa514ef377f53c32357b2883143e0cb371081f",
+  "environment.json": "bf703b188b32307aa1807fc5301f29e6f91f32ebd3daee7706d97e40156f958b"
+}

@@ -1,0 +1,44 @@
+{
+  "date_clusters": 243,
+  "repetitions": 500,
+  "seed": 42,
+  "scope": "fixed models, no retraining",
+  "models": [
+    {
+      "file": "modeling/completion/final_test_2026/scenarios/BA_downtownberkeley_transfer3_airport30/baseline_empirical/predictions.csv.gz",
+      "brier_95_interval": [
+        0.02335138149489543,
+        0.028141951581299063
+      ],
+      "log_loss_95_interval": [
+        0.08572411121326137,
+        0.1026663956928422
+      ]
+    },
+    {
+      "file": "modeling/completion/final_test_2026/scenarios/BA_downtownberkeley_transfer3_airport30/random_forest_coarse/predictions.csv.gz",
+      "brier_95_interval": [
+        0.022111169254672474,
+        0.026106261030401277
+      ],
+      "log_loss_95_interval": [
+        0.08056694760414747,
+        0.09342735538902872
+      ]
+    }
+  ],
+  "paired_vs_first": [
+    {
+      "file": "modeling/completion/final_test_2026/scenarios/BA_downtownberkeley_transfer3_airport30/random_forest_coarse/predictions.csv.gz",
+      "direction": "this minus first",
+      "brier_difference_95_interval": [
+        -0.0020862960982504087,
+        -0.0011372500714195964
+      ],
+      "log_loss_difference_95_interval": [
+        -0.009251887998292864,
+        -0.005037144709517583
+      ]
+    }
+  ]
+}

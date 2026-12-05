@@ -1,0 +1,22 @@
+{
+  "overall": {
+    "rows": 24932,
+    "flights": 24932,
+    "brier": 0.0675276831932988,
+    "log_loss": 0.4884469103596738,
+    "roc_auc": 0.9109664608121701,
+    "miss_pr_auc": 0.5398974121200604
+  },
+  "near_deadline": {
+    "rows": 3822,
+    "flights": 3822,
+    "brier": 0.18178686041732953,
+    "log_loss": 1.4380129452778143,
+    "roc_auc": 0.6057813214972088,
+    "miss_pr_auc": 0.29770097578030463
+  },
+  "monotonicity_probe": {
+    "flights": 256,
+    "violations": 0
+  }
+}

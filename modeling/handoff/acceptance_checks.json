@@ -1,0 +1,7 @@
+{
+  "portable_clean_folder_prediction": true,
+  "required_database": false,
+  "required_original_exports": false,
+  "example_rows": 3,
+  "acceptance_unit_tests": 3
+}

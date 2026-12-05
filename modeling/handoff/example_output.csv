@@ -1,0 +1,4 @@
+flight_id,catch_probability,miss_probability,unseen_carrier,unseen_origin,scope
+00d11b12c612bbd2d68c,0.998294404380809,0.001705595619191036,False,False,verified regular arrival; scheduled transit; assumed airport duration
+01073af4660ca0bc6aed,0.9998558382932708,0.00014416170672915118,False,False,verified regular arrival; scheduled transit; assumed airport duration
+0260cd587e490fd176b0,0.9992683523045773,0.0007316476954226658,False,False,verified regular arrival; scheduled transit; assumed airport duration

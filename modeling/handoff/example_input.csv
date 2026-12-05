@@ -1,0 +1,4 @@
+flight_id,FL_DATE,OP_UNIQUE_CARRIER,ORIGIN,CRS_DEP_TIME,CRS_ARR_TIME,CRS_ELAPSED_TIME,destination_id,minimum_transfer_minutes,gate_to_platform_minutes,allowable_delay_minutes
+00d11b12c612bbd2d68c,2025-10-01,OO,SMF,1431,1535,64.0,BA:downtownberkeley,3,30.0,475.0
+01073af4660ca0bc6aed,2025-10-01,OO,ABQ,1000,1142,162.0,BA:downtownberkeley,3,30.0,708.0
+0260cd587e490fd176b0,2025-10-01,DL,JFK,0900,1221,381.0,BA:downtownberkeley,3,30.0,669.0
