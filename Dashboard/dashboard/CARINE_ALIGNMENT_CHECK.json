@@ -1,0 +1,9 @@
+{
+  "comparison": "Production choose() versus Carine notebook ordering, same frozen predictions and simulated fares",
+  "trips": 13947,
+  "different_flights": 0,
+  "missed_connections": 148,
+  "miss_rate_pct": 1.0612,
+  "average_simulated_fare_usd": 190.9483,
+  "no_model_training_or_calibration": true
+}
