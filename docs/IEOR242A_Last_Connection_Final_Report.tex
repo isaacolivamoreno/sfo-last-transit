@@ -1,0 +1,223 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{mathptmx}
+\usepackage[no-math]{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[top=.77in,bottom=.70in,left=.84in,right=.84in,headheight=22pt,headsep=.10in,footskip=.34in]{geometry}
+\usepackage{amsmath,booktabs,array,tabularx,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={Last Connection},pdfsubject={IEOR 242A final project},pdfauthor={Isaac Oliva-Moreno, Ruoyu Yan, Hanle Zhu, Carine van Wiechen, Yuxin Wu}}
+\definecolor{Ink}{HTML}{222222}
+\definecolor{Muted}{HTML}{515151}
+\definecolor{Line}{HTML}{C8C8C8}
+\definecolor{Panel}{HTML}{F1F1F1}
+\definecolor{Blue}{HTML}{536F7B}
+\definecolor{Rust}{HTML}{A34124}
+\definecolor{BlueTint}{HTML}{EDF2F4}
+\definecolor{RustTint}{HTML}{F9EEE8}
+\color{Ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.06}
+\raggedbottom
+\emergencystretch=1.5em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries IEOR 242A / MACHINE LEARNING}
+\fancyhead[R]{\small\color{Muted} UC BERKELEY \enspace|\enspace FALL 2026}
+\fancyfoot[L]{\small Last Connection}
+\fancyfoot[R]{\small\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height .5pt\hfill}}
+\newcommand{\pagetitle}[1]{\par{\bfseries\fontsize{19}{23}\selectfont #1\par}\vspace{5pt}}
+\newcommand{\subhead}[1]{\par\vspace{3pt}{\bfseries\fontsize{13}{16}\selectfont #1\par}\vspace{-3pt}}
+\newcommand{\captiontext}[1]{\par{\small\color{Muted}#1\par}}
+\newcommand{\callout}[2]{\par\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{Panel}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{#1}\par\smallskip #2}}\endgroup\par}
+\newcommand{\source}[1]{\textup{[#1]}}
+\newcommand{\plotbar}[3]{\textcolor{#1}{\rule{#2}{7pt}}\hspace{5pt}#3}
+\newcommand{\reporturl}{https://github.com/isaacolivamoreno/sfo-last-transit}
+\newcommand{\demourl}{https://sfo-last-connection-dashboard.onrender.com/}
+
+\begin{document}
+\thispagestyle{empty}
+\href{\demourl}{\small\bfseries Open the dashboard}\enspace\textcolor{Line}{|}\enspace
+\href{\reporturl}{\small\bfseries Project repository}
+
+\vspace*{.69in}
+{\large\bfseries IEOR 242A Final Project\par}
+\vspace{11pt}
+{\bfseries\fontsize{39}{45}\selectfont Last Connection\par}
+\vspace{5pt}
+{\fontsize{18}{22}\selectfont Choosing a flight that leaves time\\ to catch the last train from SFO\par}
+\vspace{13pt}
+{\large UC Berkeley \enspace|\enspace Fall 2026 \enspace|\enspace Team 15\par}
+\vspace{4pt}
+Isaac Oliva-Moreno, Ruoyu Yan, Hanle Zhu,\\
+Carine van Wiechen, and Yuxin Wu
+
+\vspace{17pt}
+\subhead{Executive Summary}
+
+A traveler comparing flights into SFO can use the last feasible rail departure to weigh airfare against the risk of missing the connection. We combine domestic flight records and historical BART and Caltrain schedules to estimate the probability that a flight reaches the gate in time. A Random Forest selected with 2025 data reduced Brier score by 6.25\% relative to an empirical delay baseline on 98,682 held-out arrivals in the standard Berkeley scenario. \source{1--4}
+
+In a separate decision backtest of 13,947 origin-and-night comparisons to Downtown Berkeley, choosing the cheapest flight above a 90\% model threshold, with a fallback when none qualified, reduced the estimated miss rate from 6.14\% to 1.06\% for \$3.21 more in average simulated airfare. The dashboard lets travelers vary the threshold and timing assumptions. Some flights near the deadline received overconfident predictions, so the threshold expresses a preference over model estimates. \source{4--6}
+
+\vspace{11pt}
+\subhead{Reading guide}
+\begin{tabularx}{\linewidth}{@{}p{.36in}X r@{}}
+\toprule
+ & \textbf{Section} & \textbf{Page}\\
+\midrule
+1 & The question and the data & 2\\
+2 & Estimating whether a flight makes the connection & 3\\
+3 & What changes when we use the predictions? & 4\\
+4 & The dashboard and what the results support & 5\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\pagetitle{1. The question and the data}
+
+A late flight into SFO may save money on airfare, yet a missed last train can leave the traveler paying for a ride. What the traveler needs to know at booking is how much delay each flight can absorb before the last train to their station becomes unreachable. The answer depends on the flight schedule, the destination, the service night, and time to reach the platform.
+
+\subhead{How the project works}
+\begin{center}
+\begin{tikzpicture}[font=\small, card/.style={draw,rounded corners=2pt,inner sep=7pt,align=left,text width=1.69in,minimum height=.67in,anchor=west}]
+\node[card,draw=Blue,fill=BlueTint] (a) at (0,0) {\textbf{Find the last train}\\ Check the route, transfer, and service date.};
+\node[card,draw=Blue,fill=BlueTint] (b) at (2.30in,0) {\textbf{Estimate catch probability}\\ Compare the allowed delay with historical outcomes.};
+\node[card,draw=Rust,fill=RustTint] (c) at (4.60in,0) {\textbf{Choose a flight}\\ Compare fares under the traveler’s probability cutoff.};
+\draw[-{Stealth[length=5pt]},draw=Muted] ([xshift=3pt]a.east)--([xshift=-3pt]b.west);
+\draw[-{Stealth[length=5pt]},draw=Muted] ([xshift=3pt]b.east)--([xshift=-3pt]c.west);
+\end{tikzpicture}
+\end{center}
+
+\subhead{Flight records}
+We combined monthly Bureau of Transportation Statistics (BTS) records from January 2025 through August 2026 and kept domestic flights scheduled to arrive at SFO. BTS dates flights by their scheduled departure at the origin. We reconstructed the scheduled SFO arrival using the origin time zone and scheduled elapsed time. For regular arrivals we added the signed arrival delay and checked the resulting local clock against the reported gate-arrival time. This preserves early arrivals and assigns overnight arrivals to the correct date. Cancellations and diversions were tracked as separate outcomes. \source{1,3}
+
+Of 144,519 scheduled SFO arrivals in 2025, 1,192 were canceled and 162 were diverted. Among the 143,165 regular arrivals, 34,510 reached the gate at least 15 minutes late (24.1\%). The 15-minute marker describes the distribution of delays. Each booking comparison uses the actual time cushion for that itinerary. \source{1,3}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{1.26in} X@{}}
+\toprule
+\textbf{Gate arrival delay} & \textbf{Share of regular arrivals in 2025}\\
+\midrule
+Early & \plotbar{Blue}{144pt}{59.1\%}\\
+0--14 minutes late & \plotbar{Blue}{41pt}{16.8\%}\\
+15--59 minutes late & \plotbar{Rust}{38pt}{15.7\%}\\
+60+ minutes late & \plotbar{Rust}{21pt}{8.4\%}\\
+\bottomrule
+\end{tabularx}}
+\captiontext{Figure 1. Arrival-delay distribution for 143,165 regular SFO arrivals. \source{1,3}}
+
+\subhead{Rail schedules and the arrival cutoff}
+We used archived regional 511 SF Bay GTFS schedules, including service calendars and stop sequences. The route search allowed direct BART, one BART-to-BART transfer, or one BART-to-Caltrain transfer at Millbrae. It selected the latest feasible SFO departure that reached the chosen station within the overnight service window. Post-midnight trips retain their operating service date. Known schedule gaps were flagged. The dashboard scores Downtown Berkeley, Embarcadero, 12th Street/Oakland City Center, and Palo Alto Caltrain. \source{2,3,6}
+
+\[
+\begin{aligned}
+\text{Latest gate arrival} &= \text{Last feasible SFO train departure} - \text{Gate-to-platform time},\\
+\text{Allowable delay} &= \text{Latest gate arrival} - \text{Scheduled gate arrival}.
+\end{aligned}
+\]
+For example, an 11:45 p.m. train and a 30-minute airport allowance give an 11:15 p.m. gate cutoff. A flight scheduled for 10:55 p.m. can arrive 20 minutes late and still make the connection under those assumptions. The historical catch label is one when the observed gate delay is at most the allowable delay. \source{3,4}
+
+\newpage
+\pagetitle{2. Estimating whether a flight makes the connection}
+
+\subhead{Predict at booking, then test on later flights}
+The model estimates $p=\Pr(\text{arrival delay}\leq\text{allowable delay}\mid X,\text{verified regular arrival and scheduled service})$, where $X$ includes the airline, origin, scheduled departure and arrival times, weekday, month, and scheduled duration. Actual delays supply the historical labels and stay out of the prediction inputs. Times and calendar cycles use sine and cosine features so adjacent points across midnight, or across the end of a week or year, remain close. The Random Forest scores a 15-point delay grid. Isotonic adjustment and interpolation keep the estimated catch probability from decreasing as more time becomes available. \source{4}
+
+Model fitting used January--August 2025, with September reserved for evaluating calibration options and October--December for development validation. The team compared logistic regression, CART, Random Forest, gradient boosting, and a small neural network with two baselines. The empirical baseline uses the fraction of fitting-period delays within the allowable time. Validation Brier score, with log loss as a tiebreaker, selected the coarse-grid forest. The team froze the configuration before evaluating January--August 2026 outcomes. \source{4}
+
+\subhead{The forest had lower probability error on the holdout}
+\begin{tabularx}{\linewidth}{@{}X r r r@{}}
+\toprule
+\textbf{Model} & \textbf{Brier} & \textbf{Log loss} & \textbf{ROC AUC}\\
+\midrule
+Constant probability & .067185 & .259952 & .500000\\
+Empirical delay distribution & .025603 & .093523 & .974576\\
+Logistic regression & .025826 & .100375 & .968393\\
+CART & .024208 & .087930 & .973484\\
+\textbf{Random Forest} & \textbf{.024002} & \textbf{.086564} & \textbf{.974675}\\
+Gradient boosting & .024043 & .089549 & .974577\\
+Feedforward neural network & .027145 & .098679 & .966340\\
+\bottomrule
+\end{tabularx}
+\captiontext{Table 1. Held-out 2026 Downtown Berkeley scenario, 30-minute airport allowance and 3-minute transfer buffer, 98,682 flights. Brier score averages $(p-y)^2$. Lower Brier and log loss indicate better probabilities. AUC measures how well scores rank the outcomes. \source{4}}
+
+The forest’s Brier score was 6.25\% lower than the empirical baseline’s. The paired, date-cluster bootstrap gave a 95\% interval of $[-0.00209,-0.00114]$ for forest minus baseline Brier. Both models ranked outcomes similarly. The larger difference was in the quality of the estimated probabilities. \source{4}
+
+\callout{Calibration near the last train}{For Berkeley flights with an allowable delay of $-30$ to 120 minutes, the 85--90\% prediction band averaged 87.61\% predicted and 79.20\% observed (2,101 flights). The 95--99\% band averaged 96.00\% predicted and 94.27\% observed (1,484 flights). These results matter when travelers use a specific probability cutoff to decide what to book. \source{4}}
+
+\newpage
+\pagetitle{3. What changes when we use the predictions?}
+
+\subhead{Test the decision on the same candidate sets}
+We grouped the held-out flights by origin and transit service night for Downtown Berkeley, keeping 13,947 groups with at least two choices. The main comparison used 30 minutes from gate to platform and a 3-minute transfer buffer. Ticket prices were simulated as reproducible draws from \$150 to \$350 and held fixed across policies. We replayed each booking with the information available at selection, then scored the chosen flight against the historical gate arrival and scheduled rail cutoff. \source{5}
+
+For a user’s minimum probability $\tau$, the rule chooses the lowest ticket price among flights with $p_i\geq\tau$. If none qualifies, it reports that outcome and shows the highest-probability alternative. The backtest includes that fallback in the overall miss rate. \source{5,6}
+
+\subhead{The 90\% rule traded a small simulated fare premium for fewer misses}
+\begin{tabularx}{\linewidth}{@{}X r r r@{}}
+\toprule
+\textbf{Booking rule} & \textbf{Misses} & \textbf{Miss rate} & \textbf{Mean simulated fare}\\
+\midrule
+Cheapest ticket & 857 & 6.14\% & \$187.74\\
+90\% rule with fallback & 148 & 1.06\% & \$190.95\\
+Earliest scheduled arrival & 6 & 0.04\% & \$250.28\\
+\bottomrule
+\end{tabularx}
+\captiontext{Table 2. Outcomes for the same 13,947 origin-and-night comparisons. A miss is a scheduled connection that the realized gate time would have made infeasible. \source{5}}
+
+The threshold rule yielded 709 fewer estimated misses than choosing the cheapest ticket, for \$3.21 more per comparison on average. Choosing the earliest flight reduced misses further and cost \$59.33 more on average than the threshold rule. Holding the rule and prices fixed while swapping in the empirical baseline produced 195 misses at an average fare of \$190.14. The forest therefore accounted for 47 fewer misses at an additional simulated \$0.81 per comparison in this test. \source{5}
+
+\subhead{Stricter cutoffs changed both price and availability}
+\begin{tabularx}{\linewidth}{@{}l X r r@{}}
+\toprule
+\textbf{Model cutoff} & \textbf{Miss rate} & \textbf{Fallback trips} & \textbf{Mean simulated fare}\\
+\midrule
+90\% & \plotbar{Blue}{69pt}{1.06\%} & 1 & \$190.95\\
+95\% & \plotbar{Blue}{43pt}{0.66\%} & 18 & \$194.26\\
+99\% & \plotbar{Rust}{8pt}{0.12\%} & 149 & \$202.16\\
+\bottomrule
+\end{tabularx}
+\captiontext{Table 3. Higher cutoffs reduced the estimated miss rate and increased average simulated fare and fallback use. All cutoffs used the same candidate groups and fares. \source{5}}
+
+Allowing 50 minutes at the airport instead of 30 raised the 90\% rule’s estimated miss rate from 1.06\% to 1.61\%. With airport time fixed at 30 minutes, raising the required rail transfer from 3 to 5 or 10 minutes raised the miss rate to 1.33\% and 1.34\%. A longer transfer requirement can change which departure and interchange are feasible. \source{5}
+
+\newpage
+\pagetitle{4. The dashboard and what the results support}
+
+\subhead{One booking decision in the prototype}
+The \href{\demourl}{\underline{Last Connection dashboard}} lets a traveler choose a service night, origin, destination, timing assumptions, and minimum catch estimate. It shows candidate flights, the last feasible rail itinerary, and booking-rule comparisons. For the LAX-to-Downtown Berkeley demonstration on the December 1, 2025 service night, the last eligible train leaves SFO at midnight on December 2 and transfers at MacArthur. Under a 90\% cutoff, a 30-minute airport allowance, and a 3-minute transfer buffer, the dashboard chooses UA 1299. \source{6}
+
+\begin{tabularx}{\linewidth}{@{}X r r l@{}}
+\toprule
+\textbf{Candidate} & \textbf{Example fare} & \textbf{Catch estimate} & \textbf{90\% threshold}\\
+\midrule
+OO 6260 & \$260 & 95.36\% & Qualifies\\
+\textbf{UA 1299} & \textbf{\$220} & \textbf{92.64\%} & Lowest qualifying fare\\
+UA 2056 & \$165 & 77.21\% & Below cutoff\\
+\bottomrule
+\end{tabularx}
+\captiontext{Table 4. Historical flight schedules with illustrative ticket prices. \source{6}}
+
+The dashboard also compares expected total cost using editable transit and fallback rideshare costs. For a flight with catch estimate $p$, it adds $p\times\text{transit fare}+(1-p)\times\text{rideshare cost}$ to the ticket price. The model and schedule inputs are shared with the prototype. Its flight selection matched the Berkeley notebook on all 13,947 comparisons when given the same predictions and fares. \source{6}
+
+\subhead{Conclusion}
+The backtest shows how a probability cutoff can reduce the number of missed rail connections while preserving much of the fare advantage of choosing the cheapest flight. Its results depend on the simulated ticket prices, assumed airport and transfer times, and historical schedules. The estimates apply to verified regular arrivals and scheduled rail service. Cancellations, diversions, actual rail disruptions, and individual baggage pickup are outside the modeled outcome. Before making stronger booking claims, the next evaluation should pair observed fares with an independent set of later flights and check calibration near the cutoff under each supported airport-time assumption. \source{4--6}
+
+\subhead{AI disclosure}
+We used OpenAI Codex to help with formatting, debugging, structuring and writing code, and refining reports. Team 15 is responsible for the analysis, interpretation, and final submission.
+
+\subhead{Sources and reproducibility}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{.27in}X@{}}
+{[1]} & U.S. Bureau of Transportation Statistics. \href{https://www.transtats.bts.gov/PREZIP/}{Reporting Carrier On-Time Performance monthly archives}.\\
+{[2]} & 511 SF Bay. \href{https://511.org/open-data/transit}{Regional transit data and GTFS schedules}.\\
+{[3]} & Team 15. \href{\reporturl/blob/main/DATA_CLEANING_REPORT.md}{Flight cleaning report} and \href{\reporturl/blob/main/DATA_HANDOFF_REPORT.md}{flight timing and transit handoff}.\\
+{[4]} & Team 15. \href{\reporturl/blob/main/modeling/MODELING_COMPLETION_REPORT.md}{Model comparison, freeze, and final holdout results}.\\
+{[5]} & Team 15. \href{\reporturl/blob/main/berkeley_decision_analysis.ipynb}{Berkeley decision backtest notebook and sensitivity analysis}.\\
+{[6]} & Team 15. \href{\reporturl/blob/main/Dashboard/DASHBOARD_HANDOFF.md}{Dashboard handoff} and \href{\reporturl/blob/main/Dashboard/dashboard/CARINE_ALIGNMENT_CHECK.json}{policy replay check}.\\
+\end{tabularx}}
+\end{document}
