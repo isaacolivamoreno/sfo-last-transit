@@ -106,7 +106,21 @@ function render(data) {
   const pick=data.flights.find(r=>r.flight_id===data.decision.selected_flight_id), ok=data.decision.threshold_met;
   const q=`${(data.minimum_probability*100).toFixed(1).replace(/\.0$/,"")}%`;
   $("recommendation").classList.toggle("fallback",!ok);
-  $("recommendation").innerHTML=`<div class="rec-icon" aria-hidden="true">${ok?"✓":"!"}</div><div class="rec-content"><div class="rec-kicker">${ok?"YOUR BEST FIT":"NO QUALIFYING OPTION"}</div><div class="rec-title">${ok?`Take ${esc(pick.flight_label)}. Keep the night on track.`:`No flight meets your ${q} threshold.`}</div><p class="rec-copy">${ok?`Lowest ticket price meeting your ${q} model threshold. ${money(data.decision.premium_over_cheapest_usd)} more than the cheapest candidate.`:`${esc(pick.flight_label)} has the highest estimate (${pct(pick.catch_probability)}). This alternative still falls below your threshold.`}</p></div><div class="rec-stats"><div class="rec-stat"><strong>${money(pick.ticket_price_usd).replace(/\.00$/,"")}</strong><span>ticket price</span></div><div class="rec-stat"><strong>${pct(pick.catch_probability)}</strong><span>catch estimate</span></div></div>`;
+  const departure = data.itinerary.sfo_departure_utc;
+  const nextDay = localDate(departure) !== data.service_date;
+  $("recommendation").innerHTML = `
+    <div class="ticket">
+      <div class="ticket-kicker"><span aria-hidden="true">${ok ? "↗" : "!"}</span> ${ok ? "Recommended flight" : "No qualifying option"}</div>
+      <h2 class="ticket-flight">${ok ? `Take ${esc(pick.flight_label)}` : `No flight meets your ${q} threshold`}</h2>
+      <p class="ticket-detail">${ok
+        ? `Lowest fare meeting your ${q} threshold · ${money(data.decision.premium_over_cheapest_usd)} above the cheapest ticket`
+        : `${esc(pick.flight_label)} has the highest estimate and still falls below your threshold.`}</p>
+    </div>
+    <dl class="metrics">
+      <div><dt>${ok ? "Ticket price" : "Alternative fare"}</dt><dd>${money(pick.ticket_price_usd).replace(/\.00$/, "")}</dd><dd class="metric-note">${esc(pick.flight_label)} · illustrative</dd></div>
+      <div><dt>Catch estimate</dt><dd>${pct(pick.catch_probability)}</dd><dd class="metric-note">${q} minimum</dd></div>
+      <div><dt>Last train at SFO</dt><dd>${time(departure)}</dd><dd class="metric-note">${nextDay ? "Next day · " : ""}${dateLabel(localDate(departure))}</dd></div>
+    </dl>`;
   $("flight-count").textContent=data.flights.length;
   $("flight-rows").innerHTML=data.flights.map(r=>`<tr class="${r.flight_id===pick.flight_id?"selected":""}" data-flight="${esc(r.flight_id)}"><td><div class="flight-main"><span class="airline-icon">${esc(r.flight_label.split(" ")[0])}</span><div><div class="flight-label">${esc(r.flight_label)}${r.flight_id===pick.flight_id?` <span class="now-label">${ok?"Best fit":"Alternative"}</span>`:""}</div><div class="flight-sub">${esc(r.airline)} · ${time(r.scheduled_gate_arrival_utc)} arrival${localDate(r.scheduled_gate_arrival_utc)!==data.service_date?" (+1 day)":""}</div>${r.unseen_carrier||r.unseen_origin?'<div class="unseen-note">Category unseen in training</div>':""}</div></div></td><td><label class="price-input"><span class="sr-only">Ticket price for ${esc(r.flight_label)}</span>$<input aria-label="Ticket price for ${esc(r.flight_label)}" data-price="${esc(r.flight_id)}" type="number" min="0" step="0.01" value="${r.ticket_price_usd}"></label></td><td><span class="probability ${r.meets_threshold?"":"low"}">${pct(r.catch_probability)}</span><div class="prob-track ${r.meets_threshold?"":"low"}"><span style="width:${r.catch_probability*100}%"></span></div></td><td><span class="status-badge ${r.meets_threshold?"":"below"}">${r.meets_threshold?"Meets target":"Below target"}</span></td></tr>`).join("");
   renderItinerary(data.itinerary,data);
@@ -244,4 +258,18 @@ $("template").addEventListener("click",()=>download("candidate-prices.csv",["fli
 $("import-csv").addEventListener("change",importCSV);
 for(const id of ["about","reliability"])$(id).addEventListener("click",()=>$("about-dialog").showModal());
 document.querySelectorAll(".close-dialog").forEach(button=>button.addEventListener("click",()=>button.closest("dialog").close()));
+const settings = $("trip-settings");
+const compactLayout = window.matchMedia("(max-width: 760px)");
+function fitSettings() { settings.open = !compactLayout.matches; }
+function markSection() {
+  const section = location.hash || "#overview";
+  for (const link of document.querySelectorAll(".topbar nav a")) {
+    if (link.hash === section) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("hashchange", markSection);
+markSection();
+fitSettings();
+compactLayout.addEventListener("change", fitSettings);
 init();

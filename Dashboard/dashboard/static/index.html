@@ -2,19 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#5048bd">
+  <meta name="theme-color" content="#ee5c30">
   <title>Last Connection · SFO</title>
   <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Last Connection home"><span class="brand-icon" aria-hidden="true">↗</span>last connection<span class="brand-dot">.</span></a>
-    <div class="header-right"><span class="mode"><span></span>Historical trip explorer</span><button id="about" class="text-button">About the estimates <span aria-hidden="true">↗</span></button></div>
+    <a class="brand" href="/" aria-label="Last Connection home"><span class="brand-icon" aria-hidden="true">↗</span>Last Connection</a>
+    <nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#flight-options">Flights</a><a href="#rail-route">Rail itinerary</a><a href="#cost-comparison">Costs</a></nav>
+    <button id="about" class="secondary">About the estimates <span aria-hidden="true">↗</span></button>
   </header>
+  <div class="page-heading" id="overview">
+    <div><h1>Connection planner</h1><div class="trip-strip"><strong id="trip-origin">LAX</strong><span aria-hidden="true">→</span><strong>SFO</strong><span aria-hidden="true">→</span><strong id="trip-city">Berkeley</strong><span id="trip-date" class="strip-date"></span></div></div>
+    <button id="export" class="secondary" disabled>↓ Export comparison</button>
+  </div>
   <div class="shell">
     <aside class="sidebar">
-      <div class="eyebrow">PLAN YOUR CONNECTION</div>
-      <h2>Your trip</h2><p class="muted sidebar-intro">A flight that works for your whole journey.</p>
+      <details id="trip-settings" open><summary>Trip settings</summary>
       <form id="trip-form">
         <label for="service-date">Service night <span class="small muted">SFO local</span></label>
         <input type="date" id="service-date" required>
@@ -34,12 +38,10 @@
         <div class="range-ticks"><span>50%</span><span>99.9%</span></div>
         <p class="field-note">Choose the cheapest ticket that meets this model threshold.</p>
         <button id="reset-demo" type="button" class="secondary full">↺ Reset Berkeley example</button>
-      </form>
+      </form></details>
       <div class="sidebar-foot"><span class="tiny-square"></span><div>2025–2026 schedule snapshots<br><span class="muted">Historical demonstration · no live quotes</span></div></div>
     </aside>
     <main id="main">
-      <div class="page-heading"><div><div class="eyebrow">SFO → YOUR LAST TRAIN</div><h1>Land with a plan.</h1><p class="muted">Compare the fare. See the connection risk. Choose your way home.</p></div><button id="export" class="secondary" disabled>↓ Export comparison</button></div>
-      <div class="trip-strip"><span class="route-icon" aria-hidden="true">✈</span><strong id="trip-origin">LAX</strong><span class="route-line" aria-hidden="true"></span><strong>SFO</strong><span class="trip-arrow" aria-hidden="true">→</span><span class="rail-icon" aria-hidden="true">▥</span><strong id="trip-city">Berkeley</strong><span id="trip-date" class="strip-date"></span></div>
       <div id="error" class="error-box" role="alert" hidden></div>
       <div id="loading" class="loading" role="status">Loading the flight and transit schedules…</div>
       <div id="unavailable" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">◷</span><h2 id="unavailable-title">No available schedule</h2><p id="unavailable-text"></p></div>
@@ -47,26 +49,26 @@
         <section id="recommendation" class="recommendation" aria-live="polite"></section>
         <div class="workspace-grid">
           <div class="left-column">
-            <section class="panel candidates-panel">
-              <div class="panel-heading"><div><h2>Your flight options <span class="count" id="flight-count">3</span></h2><p class="muted small">Same origin. Same service night. Editable ticket prices.</p></div><button id="edit-flights" class="text-button">＋ Choose flights</button></div>
+            <section id="flight-options" class="panel candidates-panel">
+              <div class="panel-heading"><div><h2>Flight options <span class="count" id="flight-count">3</span></h2><p class="muted small">Edit ticket prices to compare these arrivals.</p></div><button id="edit-flights" class="text-button">＋ Choose flights</button></div>
               <div class="table-wrap"><table class="flight-table"><thead><tr><th>Flight / arrival at SFO</th><th>Ticket price</th><th>Catch estimate</th><th><span class="sr-only">Threshold status</span></th></tr></thead><tbody id="flight-rows"></tbody></table></div>
               <div class="table-foot"><span><span class="legend-dot"></span> Meets your threshold</span><span id="price-note">Illustrative ticket prices · USD</span></div>
             </section>
             <section class="panel sensitivity-panel">
-              <div class="panel-heading"><div><h2>A little extra time changes things.</h2><p class="muted small">Catch estimates for the same flights under validated timing assumptions.</p></div></div>
+              <div class="panel-heading"><div><h2>Timing sensitivity</h2><p class="muted small">Catch estimates for the same flights under validated timing assumptions.</p></div></div>
               <div id="sensitivity"></div>
               <p class="panel-note">Changing the transfer buffer selects a new feasible itinerary. Only validated combinations are shown.</p>
             </section>
-            <section class="panel policy-panel">
-              <div class="panel-heading"><div><h2>What does each choice cost?</h2><p class="muted small">Compare booking rules with your example transport costs.</p></div></div>
+            <section id="cost-comparison" class="panel policy-panel">
+              <div class="panel-heading"><div><h2>Cost by booking rule</h2><p class="muted small">Compare booking rules with your example transport costs.</p></div></div>
               <div class="cost-inputs"><label for="transit-fare">Transit fare <span class="money-input"><span>$</span><input id="transit-fare" type="number" min="0" step="0.01" value="12.50"></span></label><label for="rideshare">Rideshare if missed <span class="money-input"><span>$</span><input id="rideshare" type="number" min="0" step="0.01" value="95"></span></label><p class="field-note">Illustrative fares and rideshare costs.<br>Edit to match your own quotes.</p></div>
               <div class="table-wrap"><table class="policy-table"><thead><tr><th>Booking rule</th><th>Flight</th><th>Catch</th><th>Expected total</th></tr></thead><tbody id="policies"></tbody></table></div>
               <details class="cost-details"><summary>How the expected cost is calculated</summary><p>Ticket price + p(catch) × transit fare + p(miss) × rideshare cost. This scenario comparison uses conditional flight-model estimates; it excludes disruption, cancellation and diversion costs. The primary recommendation still selects the lowest ticket price meeting your probability threshold.</p></details>
             </section>
           </div>
           <div class="right-column">
-            <section class="panel itinerary-panel"><div class="panel-heading"><div><div class="eyebrow">THE LAST FEASIBLE JOURNEY</div><h2 id="itinerary-heading">Your train connection</h2></div><span class="schedule-badge">Scheduled</span></div><div id="itinerary"></div></section>
-            <section class="assumption-panel"><span class="info-icon" aria-hidden="true">i</span><div><h3>An estimate, with context.</h3><p>For completed, non-diverted flights and scheduled trains. Airport time is assumed. Actual transit disruptions are excluded.</p><p>Local calibration varies; meeting a 90% model threshold does not guarantee a 90% success rate.</p><button class="text-button" id="reliability">View model reliability ↗</button></div></section>
+            <section id="rail-route" class="panel itinerary-panel"><div class="panel-heading"><div><div class="eyebrow">LAST RAIL CONNECTION</div><h2 id="itinerary-heading">Your train connection</h2></div><span class="schedule-badge">Scheduled</span></div><div id="itinerary"></div></section>
+            <section class="assumption-panel"><span class="info-icon" aria-hidden="true">i</span><div><h3>Model assumptions</h3><p>For completed, non-diverted flights and scheduled trains. Airport time is assumed. Actual transit disruptions are excluded.</p><p>Local calibration varies; meeting a 90% model threshold does not guarantee a 90% success rate.</p><button class="text-button" id="reliability">View model reliability ↗</button></div></section>
           </div>
         </div>
       </div>
