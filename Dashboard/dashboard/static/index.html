@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ee5c30">
+  <meta name="theme-color" content="#E7EFF2">
   <title>Last Connection · SFO</title>
   <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
 </head>
-<body>
+<body class="dir-a">
   <header class="topbar">
     <a class="brand" href="/" aria-label="Last Connection home"><span class="brand-icon" aria-hidden="true">↗</span>Last Connection</a>
     <nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#flight-options">Flights</a><a href="#rail-route">Rail itinerary</a><a href="#cost-comparison">Costs</a></nav>
-    <button id="about" class="secondary">About the estimates <span aria-hidden="true">↗</span></button>
+    <div class="top-actions"><a class="back-link" href="https://isaacoliva.io/projects/last-connection/">&larr; Back to project story</a><button id="about" class="secondary">About the estimates <span aria-hidden="true">↗</span></button></div>
   </header>
   <div class="page-heading" id="overview">
     <div><h1>Connection planner</h1><div class="trip-strip"><strong id="trip-origin">LAX</strong><span aria-hidden="true">→</span><strong>SFO</strong><span aria-hidden="true">→</span><strong id="trip-city">Berkeley</strong><span id="trip-date" class="strip-date"></span></div></div>
@@ -39,7 +39,7 @@
         <p class="field-note">Choose the cheapest ticket that meets this model threshold.</p>
         <button id="reset-demo" type="button" class="secondary full">↺ Reset Berkeley example</button>
       </form></details>
-      <div class="sidebar-foot"><span class="tiny-square"></span><div>2025–2026 schedule snapshots<br><span class="muted">Historical demonstration · no live quotes</span></div></div>
+      <div class="sidebar-foot"><span class="tiny-square"></span><div>2025 to 2026 schedule snapshots<br><span class="muted">Historical demonstration · no live quotes</span></div></div>
     </aside>
     <main id="main">
       <div id="error" class="error-box" role="alert" hidden></div>
@@ -72,10 +72,10 @@
           </div>
         </div>
       </div>
-      <footer><span>IEOR 242A · Team 15</span><span>Flight data: BTS · Timetables: historical 511 GTFS · Frozen Random Forest</span></footer>
+      <footer><span>Team 15 · Group project · <a href="https://isaacoliva.io/projects/last-connection/">Project story</a></span><span>Flight data: BTS · Timetables: historical 511 GTFS · Frozen Random Forest</span></footer>
     </main>
   </div>
   <dialog id="flights-dialog"><div class="dialog-heading"><div><div class="eyebrow">BUILD YOUR COMPARISON</div><h2>Choose candidate flights</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><p class="muted">Select up to 40 flights for this origin and service night.</p><div class="dialog-toolbar"><button id="late-flights" class="secondary">Select late arrivals</button><label class="secondary import-label">↑ Import prices CSV<input type="file" id="import-csv" accept=".csv,text/csv" hidden></label><button id="template" class="text-button">Download CSV template</button></div><p class="small muted">CSV columns: <code>flight_id,ticket_price_usd</code>. IDs must belong to this origin and night.</p><div id="flight-picker"></div><p id="picker-error" class="purple" role="alert"></p><div class="dialog-actions"><button class="secondary close-dialog">Cancel</button><button id="apply-flights" class="primary">Compare selected flights</button></div></dialog>
-  <dialog id="about-dialog"><div class="dialog-heading"><div><div class="eyebrow">ABOUT LAST CONNECTION</div><h2>Know what the estimates mean.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><p>Explore historical SFO flight schedules and the final feasible train journey to Downtown Berkeley, Embarcadero, 12th Street / Oakland City Center, or Palo Alto Caltrain.</p><h3>The decision rule</h3><p>Of your candidates, choose the lowest ticket price meeting your chosen model probability threshold. If none meets it, the interface explicitly says so and highlights the highest-probability alternative.</p><h3>Time and coverage</h3><p>Timetables are historical snapshots for 2025 and January–August 2026, plus boundary service nights. Times shown are SFO / Bay Area local; origin departure date is kept separate. Arrivals before 04:00 use the previous transit service night. Missing schedules are displayed without predictions.</p><h3>Frozen model and validated scenarios</h3><p>Random Forest was selected using 2025 development data. The 2026 final holdout has already been evaluated; this app only runs inference. Airport allowance is 30 or 50 minutes, with a 3-minute transfer buffer. Berkeley also supports 5- and 10-minute transfer buffers at a 30-minute airport allowance.</p><h3>Reliability matters</h3><p>On the frozen 2026 Berkeley test (30-minute airport allowance, 3-minute transfer, allowable delay −30 to 120 minutes), the 85–90% prediction band averaged <strong>87.61% predicted vs. 79.20% observed</strong> across 2,101 flights. The 95–99% band averaged <strong>96.00% vs. 94.27%</strong> across 1,484 flights. These group results are not guarantees for an individual flight.</p><p>Probabilities condition on a verified regular arrival and scheduled transit. Cancellations, diversions and transit disruptions are excluded. Extra airport time is a scenario assumption, not a measured baggage prediction. Fares are illustrative editable inputs, not live quotes. No training or recalibration occurs in this dashboard.</p><p class="small muted" id="model-fingerprint"></p></dialog>
+  <dialog id="about-dialog"><div class="dialog-heading"><div><div class="eyebrow">ABOUT LAST CONNECTION</div><h2>Know what the estimates mean.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><p>Explore historical SFO flight schedules and the final feasible train journey to Downtown Berkeley, Embarcadero, 12th Street / Oakland City Center, or Palo Alto Caltrain.</p><h3>The decision rule</h3><p>Of your candidates, choose the lowest ticket price meeting your chosen model probability threshold. If none meets it, the interface explicitly says so and highlights the highest-probability alternative.</p><h3>Time and coverage</h3><p>Timetables are historical snapshots for 2025 and January to August 2026, plus boundary service nights. Times shown are SFO / Bay Area local; origin departure date is kept separate. Arrivals before 04:00 use the previous transit service night. Missing schedules are displayed without predictions.</p><h3>Frozen model and validated scenarios</h3><p>Random Forest was selected using 2025 development data. The 2026 final holdout has already been evaluated; this app only runs inference. Airport allowance is 30 or 50 minutes, with a 3-minute transfer buffer. Berkeley also supports 5- and 10-minute transfer buffers at a 30-minute airport allowance.</p><h3>Reliability matters</h3><p>On the frozen 2026 Berkeley test (30-minute airport allowance, 3-minute transfer, allowable delay −30 to 120 minutes), the 85 to 90% prediction band averaged <strong>87.61% predicted vs. 79.20% observed</strong> across 2,101 flights. The 95 to 99% band averaged <strong>96.00% vs. 94.27%</strong> across 1,484 flights. These group results are not guarantees for an individual flight.</p><p>Probabilities condition on a verified regular arrival and scheduled transit. Cancellations, diversions and transit disruptions are excluded. Extra airport time is a scenario assumption, not a measured baggage prediction. Fares are illustrative editable inputs, not live quotes. No training or recalibration occurs in this dashboard.</p><p class="small muted" id="model-fingerprint"></p></dialog>
 </body>
 </html>

@@ -4,7 +4,7 @@ const state = {meta:null, available:[], candidates:[], result:null, version:0, t
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pct = p => `${(p*100).toFixed(1)}%`;
 const money = v => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(v);
-const time = s => s ? new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(s)).replace(/^24:/,"00:") : "—";
+const time = s => s ? new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(s)).replace(/^24:/,"00:") : "--:--";
 const localDate = s => s ? new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(s)) : "";
 const dateLabel = s => new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"short",day:"numeric",year:"numeric"}).format(new Date(`${s}T12:00:00Z`));
 const threshold = () => Number($("threshold").value)/100;
@@ -56,7 +56,7 @@ async function loadFlights(useDemo=false) {
     state.available=data.flights;
     if(!data.flights.length) {
       empty(data.date_in_coverage?"No flights for this trip":"Outside the supplied schedule coverage",
-        data.date_in_coverage?"No verified scheduled arrivals match this origin and service night. Try another origin or date.":"This demonstration uses 2025 and January–August 2026 schedule snapshots. No probability is generated without a matching flight schedule.");
+        data.date_in_coverage?"No verified scheduled arrivals match this origin and service night. Try another origin or date.":"This demonstration uses 2025 and January to August 2026 schedule snapshots. No probability is generated without a matching flight schedule.");
       return;
     }
     let flights=useDemo?data.flights.filter(r=>state.meta.default_flight_ids.includes(r.flight_id)):[];
