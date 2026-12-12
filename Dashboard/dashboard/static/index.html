@@ -1,81 +1,109 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ee5c30">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#15140f">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Last Connection">
   <title>Last Connection · SFO</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2315140f'/%3E%3Ccircle cx='9' cy='22' r='3' fill='none' stroke='%23f3f2ee' stroke-width='2'/%3E%3Cpath d='M12 20 L19 12 H23' fill='none' stroke='%23f3f2ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='12' r='3' fill='%23f5c84b'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="Last Connection home"><span class="brand-icon" aria-hidden="true">↗</span>Last Connection</a>
-    <nav aria-label="Dashboard sections"><a href="#overview">Overview</a><a href="#flight-options">Flights</a><a href="#rail-route">Rail itinerary</a><a href="#cost-comparison">Costs</a></nav>
-    <button id="about" class="secondary">About the estimates <span aria-hidden="true">↗</span></button>
+  <div id="progress" class="progress" aria-hidden="true"></div>
+  <header class="appbar">
+    <a class="brand" href="/" aria-label="Last Connection home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#15140f"/><circle cx="9" cy="22" r="3" fill="none" stroke="#f3f2ee" stroke-width="2"/><path d="M12 20 19 12H23" fill="none" stroke="#f3f2ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="12" r="3" fill="#f5c84b"/></svg>
+      <span class="brand-text"><strong>Last Connection</strong><small>SFO to BART and Caltrain</small></span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#trip-panel" data-tab="trip-panel">Trip</a><a href="#rail-route" data-tab="rail-route">Journey</a><a href="#flight-options" data-tab="flight-options">Flights</a><a href="#cost-comparison" data-tab="cost-comparison">Costs</a>
+    </nav>
+    <div class="appbar-actions">
+      <a class="project-link" href="https://isaacoliva.io/projects/last-connection/" target="_blank" rel="noopener">About this project <span aria-hidden="true">↗</span></a>
+      <button id="about" class="chip-button" type="button"><span class="icon" aria-hidden="true">i</span><span class="label">About the estimates</span></button>
+      <button id="export" class="chip-button strong" type="button" disabled><span class="icon" aria-hidden="true">↓</span><span class="label">Export comparison</span></button>
+    </div>
   </header>
-  <div class="page-heading" id="overview">
-    <div><h1>Connection planner</h1><div class="trip-strip"><strong id="trip-origin">LAX</strong><span aria-hidden="true">→</span><strong>SFO</strong><span aria-hidden="true">→</span><strong id="trip-city">Berkeley</strong><span id="trip-date" class="strip-date"></span></div></div>
-    <button id="export" class="secondary" disabled>↓ Export comparison</button>
-  </div>
-  <div class="shell">
-    <aside class="sidebar">
-      <details id="trip-settings" open><summary>Trip settings</summary>
-      <form id="trip-form">
-        <label for="service-date">Service night <span class="small muted">SFO local</span></label>
-        <input type="date" id="service-date" required>
-        <p class="field-note">Before 04:00? Use the previous service night.</p>
-        <label for="origin">Flying from</label><select id="origin"></select>
-        <div class="destination-label"><label for="destination">Going to</label><span class="small purple">4 stations</span></div>
-        <select id="destination"></select>
-        <p class="field-note" id="station-name">Downtown Berkeley · BART</p>
-        <div class="divider"></div>
-        <label for="airport">Gate → train allowance</label>
-        <select id="airport"><option value="30">30 min · base scenario</option><option value="50">50 min · extra 20 min</option></select>
-        <p class="field-note">Total airport time, including any walking and baggage. Fixed assumptions, not measured bag waits.</p>
-        <label for="transfer">Minimum transfer buffer</label><select id="transfer"></select>
-        <div class="divider"></div>
-        <div class="range-label"><label for="threshold">Minimum catch estimate</label><output id="threshold-value" for="threshold">90%</output></div>
-        <input id="threshold" type="range" min="50" max="99.9" step="0.1" value="90">
-        <div class="range-ticks"><span>50%</span><span>99.9%</span></div>
-        <p class="field-note">Choose the cheapest ticket that meets this model threshold.</p>
-        <button id="reset-demo" type="button" class="secondary full">↺ Reset Berkeley example</button>
-      </form></details>
-      <div class="sidebar-foot"><span class="tiny-square"></span><div>2025–2026 schedule snapshots<br><span class="muted">Historical demonstration · no live quotes</span></div></div>
-    </aside>
-    <main id="main">
-      <div id="error" class="error-box" role="alert" hidden></div>
-      <div id="loading" class="loading" role="status">Loading the flight and transit schedules…</div>
-      <div id="unavailable" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">◷</span><h2 id="unavailable-title">No available schedule</h2><p id="unavailable-text"></p></div>
-      <div id="results" hidden>
-        <section id="recommendation" class="recommendation" aria-live="polite"></section>
-        <div class="workspace-grid">
-          <div class="left-column">
-            <section id="flight-options" class="panel candidates-panel">
-              <div class="panel-heading"><div><h2>Flight options <span class="count" id="flight-count">3</span></h2><p class="muted small">Edit ticket prices to compare these arrivals.</p></div><button id="edit-flights" class="text-button">＋ Choose flights</button></div>
-              <div class="table-wrap"><table class="flight-table"><thead><tr><th>Flight / arrival at SFO</th><th>Ticket price</th><th>Catch estimate</th><th><span class="sr-only">Threshold status</span></th></tr></thead><tbody id="flight-rows"></tbody></table></div>
-              <div class="table-foot"><span><span class="legend-dot"></span> Meets your threshold</span><span id="price-note">Illustrative ticket prices · USD</span></div>
-            </section>
-            <section class="panel sensitivity-panel">
-              <div class="panel-heading"><div><h2>Timing sensitivity</h2><p class="muted small">Catch estimates for the same flights under validated timing assumptions.</p></div></div>
-              <div id="sensitivity"></div>
-              <p class="panel-note">Changing the transfer buffer selects a new feasible itinerary. Only validated combinations are shown.</p>
-            </section>
-            <section id="cost-comparison" class="panel policy-panel">
-              <div class="panel-heading"><div><h2>Cost by booking rule</h2><p class="muted small">Compare booking rules with your example transport costs.</p></div></div>
-              <div class="cost-inputs"><label for="transit-fare">Transit fare <span class="money-input"><span>$</span><input id="transit-fare" type="number" min="0" step="0.01" value="12.50"></span></label><label for="rideshare">Rideshare if missed <span class="money-input"><span>$</span><input id="rideshare" type="number" min="0" step="0.01" value="95"></span></label><p class="field-note">Illustrative fares and rideshare costs.<br>Edit to match your own quotes.</p></div>
-              <div class="table-wrap"><table class="policy-table"><thead><tr><th>Booking rule</th><th>Flight</th><th>Catch</th><th>Expected total</th></tr></thead><tbody id="policies"></tbody></table></div>
-              <details class="cost-details"><summary>How the expected cost is calculated</summary><p>Ticket price + p(catch) × transit fare + p(miss) × rideshare cost. This scenario comparison uses conditional flight-model estimates; it excludes disruption, cancellation and diversion costs. The primary recommendation still selects the lowest ticket price meeting your probability threshold.</p></details>
-            </section>
-          </div>
-          <div class="right-column">
-            <section id="rail-route" class="panel itinerary-panel"><div class="panel-heading"><div><div class="eyebrow">LAST RAIL CONNECTION</div><h2 id="itinerary-heading">Your train connection</h2></div><span class="schedule-badge">Scheduled</span></div><div id="itinerary"></div></section>
-            <section class="assumption-panel"><span class="info-icon" aria-hidden="true">i</span><div><h3>Model assumptions</h3><p>For completed, non-diverted flights and scheduled trains. Airport time is assumed. Actual transit disruptions are excluded.</p><p>Local calibration varies; meeting a 90% model threshold does not guarantee a 90% success rate.</p><button class="text-button" id="reliability">View model reliability ↗</button></div></section>
-          </div>
+
+  <main id="main" class="wrap">
+    <div class="intro" id="overview">
+      <p class="eyebrow">Connection planner</p>
+      <h1>Will you make the last train from SFO?</h1>
+      <div class="trip-strip" aria-label="Current trip"><strong id="trip-origin">LAX</strong><span class="arrow" aria-hidden="true">→</span><strong>SFO</strong><span class="arrow" aria-hidden="true">→</span><strong id="trip-city">Berkeley</strong><span id="trip-date" class="strip-date"></span></div>
+    </div>
+
+    <section id="trip-panel" class="trip-panel" aria-label="Trip settings">
+      <details id="trip-settings" open>
+        <summary><span class="sum-title">Trip settings</span><span class="sum-detail" id="trip-summary"></span><span class="chev" aria-hidden="true"></span></summary>
+        <form id="trip-form" autocomplete="off">
+          <div class="field f-origin"><label for="origin">Flying from</label><select id="origin"></select></div>
+          <div class="field f-dest"><label for="destination">Going to <span class="hint purple">4 stations</span></label><select id="destination"></select><p class="field-note" id="station-name">Downtown Berkeley · BART</p></div>
+          <div class="field f-date"><label for="service-date">Service night <span class="hint">SFO local</span></label><input type="date" id="service-date" required><p class="field-note">Before 04:00? Use the previous service night.</p></div>
+          <div class="field f-airport"><label for="airport">Gate to train allowance</label><select id="airport"><option value="30">30 min · base scenario</option><option value="50">50 min · extra 20 min</option></select><p class="field-note">Total airport time, including any walking and baggage. A fixed assumption, not a measured bag wait.</p></div>
+          <div class="field f-transfer"><label for="transfer">Minimum transfer buffer</label><select id="transfer"></select></div>
+          <div class="field f-threshold"><div class="range-label"><label for="threshold">Minimum catch estimate</label><output id="threshold-value" for="threshold">90%</output></div><input id="threshold" type="range" min="50" max="99.9" step="0.1" value="90"><div class="range-ticks"><span>50%</span><span>99.9%</span></div><p class="field-note">Choose the cheapest ticket that meets this model threshold.</p></div>
+          <div class="field f-reset"><button id="reset-demo" type="button" class="btn ghost">↺ Reset Berkeley example</button><button id="done-settings" type="button" class="btn mobile-only">Show results</button></div>
+        </form>
+      </details>
+    </section>
+
+    <div id="error" class="state-card error-box" role="alert" hidden><span class="state-icon" aria-hidden="true">!</span><div class="state-body"><strong>Something went wrong</strong><p id="error-text"></p></div><button id="retry" class="btn" type="button">Try again</button></div>
+
+    <div id="loading" class="loading" role="status" aria-live="polite">
+      <span class="sr-only">Loading the flight and transit schedules</span>
+      <div class="skeleton hero-sk"></div>
+      <div class="sk-grid"><div class="skeleton tall"></div><div class="skeleton tall"></div></div>
+    </div>
+
+    <div id="unavailable" class="state-card empty-state" hidden><span class="state-icon" aria-hidden="true">◷</span><div class="state-body"><h2 id="unavailable-title">No available schedule</h2><p id="unavailable-text"></p></div></div>
+
+    <div id="results" hidden>
+      <section id="recommendation" class="recommendation" aria-live="polite"></section>
+      <div class="workspace-grid">
+        <div class="col-journey">
+          <section id="rail-route" class="card journey-card">
+            <div class="card-head"><div><p class="eyebrow">Last rail connection</p><h2 id="itinerary-heading">Your journey</h2></div><span class="chip chip-neutral">Scheduled</span></div>
+            <div id="itinerary"></div>
+          </section>
+          <section class="card assumption-card"><span class="info-icon" aria-hidden="true">i</span><div><h3>Model assumptions</h3><p>For completed, non-diverted flights and scheduled trains. Airport time is assumed. Actual transit disruptions are excluded.</p><p>Local calibration varies; meeting a 90% model threshold does not guarantee a 90% success rate.</p><button class="link-button" id="reliability" type="button">View model reliability ↗</button></div></section>
+        </div>
+        <div class="col-detail">
+          <section id="flight-options" class="card">
+            <div class="card-head"><div><h2>Flight options <span class="count" id="flight-count">3</span></h2><p class="muted small">Tap a flight to see its journey. Edit ticket prices to compare arrivals.</p></div><button id="edit-flights" class="btn ghost small-btn" type="button">＋ Choose flights</button></div>
+            <div id="flight-rows" class="flight-list"></div>
+            <div class="list-foot"><span><span class="legend-dot"></span> Meets your threshold</span><span id="price-note">Illustrative ticket prices · USD</span></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><div><h2>Timing sensitivity</h2><p class="muted small">Catch estimates for the same flights under validated timing assumptions.</p></div></div>
+            <div id="sensitivity" class="sens-scroll"></div>
+            <p class="panel-note">Changing the transfer buffer selects a new feasible itinerary. Only validated combinations are shown.</p>
+          </section>
+          <section id="cost-comparison" class="card">
+            <div class="card-head"><div><h2>Cost by booking rule</h2><p class="muted small">Compare booking rules with your example transport costs.</p></div></div>
+            <div class="cost-inputs"><label for="transit-fare">Transit fare <span class="money-input"><span>$</span><input id="transit-fare" type="number" inputmode="decimal" min="0" step="0.01" value="12.50"></span></label><label for="rideshare">Rideshare if missed <span class="money-input"><span>$</span><input id="rideshare" type="number" inputmode="decimal" min="0" step="0.01" value="95"></span></label><p class="field-note">Illustrative fares and rideshare costs. Edit to match your own quotes.</p></div>
+            <div class="policy-list" id="policies"></div>
+            <details class="cost-details"><summary>How the expected cost is calculated</summary><p>Ticket price + p(catch) × transit fare + p(miss) × rideshare cost. This scenario comparison uses conditional flight-model estimates; it excludes disruption, cancellation and diversion costs. The primary recommendation still selects the lowest ticket price meeting your probability threshold.</p></details>
+          </section>
         </div>
       </div>
-      <footer><span>IEOR 242A · Team 15</span><span>Flight data: BTS · Timetables: historical 511 GTFS · Frozen Random Forest</span></footer>
-    </main>
-  </div>
-  <dialog id="flights-dialog"><div class="dialog-heading"><div><div class="eyebrow">BUILD YOUR COMPARISON</div><h2>Choose candidate flights</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><p class="muted">Select up to 40 flights for this origin and service night.</p><div class="dialog-toolbar"><button id="late-flights" class="secondary">Select late arrivals</button><label class="secondary import-label">↑ Import prices CSV<input type="file" id="import-csv" accept=".csv,text/csv" hidden></label><button id="template" class="text-button">Download CSV template</button></div><p class="small muted">CSV columns: <code>flight_id,ticket_price_usd</code>. IDs must belong to this origin and night.</p><div id="flight-picker"></div><p id="picker-error" class="purple" role="alert"></p><div class="dialog-actions"><button class="secondary close-dialog">Cancel</button><button id="apply-flights" class="primary">Compare selected flights</button></div></dialog>
-  <dialog id="about-dialog"><div class="dialog-heading"><div><div class="eyebrow">ABOUT LAST CONNECTION</div><h2>Know what the estimates mean.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><p>Explore historical SFO flight schedules and the final feasible train journey to Downtown Berkeley, Embarcadero, 12th Street / Oakland City Center, or Palo Alto Caltrain.</p><h3>The decision rule</h3><p>Of your candidates, choose the lowest ticket price meeting your chosen model probability threshold. If none meets it, the interface explicitly says so and highlights the highest-probability alternative.</p><h3>Time and coverage</h3><p>Timetables are historical snapshots for 2025 and January–August 2026, plus boundary service nights. Times shown are SFO / Bay Area local; origin departure date is kept separate. Arrivals before 04:00 use the previous transit service night. Missing schedules are displayed without predictions.</p><h3>Frozen model and validated scenarios</h3><p>Random Forest was selected using 2025 development data. The 2026 final holdout has already been evaluated; this app only runs inference. Airport allowance is 30 or 50 minutes, with a 3-minute transfer buffer. Berkeley also supports 5- and 10-minute transfer buffers at a 30-minute airport allowance.</p><h3>Reliability matters</h3><p>On the frozen 2026 Berkeley test (30-minute airport allowance, 3-minute transfer, allowable delay −30 to 120 minutes), the 85–90% prediction band averaged <strong>87.61% predicted vs. 79.20% observed</strong> across 2,101 flights. The 95–99% band averaged <strong>96.00% vs. 94.27%</strong> across 1,484 flights. These group results are not guarantees for an individual flight.</p><p>Probabilities condition on a verified regular arrival and scheduled transit. Cancellations, diversions and transit disruptions are excluded. Extra airport time is a scenario assumption, not a measured baggage prediction. Fares are illustrative editable inputs, not live quotes. No training or recalibration occurs in this dashboard.</p><p class="small muted" id="model-fingerprint"></p></dialog>
+    </div>
+
+    <footer class="foot"><span>IEOR 242A · Team 15</span><span>Flight data: BTS · Timetables: historical 511 GTFS · Frozen Random Forest</span><span>2025 to 2026 schedule snapshots. Historical demonstration, no live quotes.</span><a href="https://isaacoliva.io/projects/last-connection/" target="_blank" rel="noopener">About this project ↗</a></footer>
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#trip-panel" data-tab="trip-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Trip</span></a>
+    <a href="#rail-route" data-tab="rail-route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M6 8.2V12a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3"/></svg><span>Journey</span></a>
+    <a href="#flight-options" data-tab="flight-options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l18-8-6 15-3-6z"/></svg><span>Flights</span></a>
+    <a href="#cost-comparison" data-tab="cost-comparison"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 6v12M15 9.5c0-1.4-1.3-2-3-2s-3 .7-3 2 1.3 1.9 3 2.3 3 1 3 2.4-1.3 2-3 2-3-.7-3-2"/></svg><span>Costs</span></a>
+  </nav>
+
+  <dialog id="flights-dialog"><div class="sheet-grab" aria-hidden="true"></div><div class="dialog-heading"><div><p class="eyebrow">Build your comparison</p><h2>Choose candidate flights</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><p class="muted">Select up to 40 flights for this origin and service night.</p><div class="dialog-toolbar"><button id="late-flights" class="btn ghost small-btn">Select late arrivals</button><label class="btn ghost small-btn import-label">↑ Import prices CSV<input type="file" id="import-csv" accept=".csv,text/csv" hidden></label><button id="template" class="link-button">Download CSV template</button></div><p class="small muted">CSV columns: <code>flight_id,ticket_price_usd</code>. IDs must belong to this origin and night.</p><div id="flight-picker"></div><p id="picker-error" class="purple" role="alert"></p><div class="dialog-actions"><button class="btn ghost close-dialog">Cancel</button><button id="apply-flights" class="btn">Compare selected flights</button></div></dialog>
+  <dialog id="about-dialog"><div class="sheet-grab" aria-hidden="true"></div><div class="dialog-heading"><div><p class="eyebrow">About Last Connection</p><h2>Know what the estimates mean.</h2></div><button class="icon-button close-dialog" aria-label="Close">×</button></div><p>Explore historical SFO flight schedules and the final feasible train journey to Downtown Berkeley, Embarcadero, 12th Street / Oakland City Center, or Palo Alto Caltrain.</p><h3>The decision rule</h3><p>Of your candidates, choose the lowest ticket price meeting your chosen model probability threshold. If none meets it, the interface explicitly says so and highlights the highest-probability alternative.</p><h3>Time and coverage</h3><p>Timetables are historical snapshots for 2025 and January–August 2026, plus boundary service nights. Times shown are SFO / Bay Area local; origin departure date is kept separate. Arrivals before 04:00 use the previous transit service night. Missing schedules are displayed without predictions.</p><h3>Frozen model and validated scenarios</h3><p>Random Forest was selected using 2025 development data. The 2026 final holdout has already been evaluated; this app only runs inference. Airport allowance is 30 or 50 minutes, with a 3-minute transfer buffer. Berkeley also supports 5- and 10-minute transfer buffers at a 30-minute airport allowance.</p><h3>Reliability matters</h3><p>On the frozen 2026 Berkeley test (30-minute airport allowance, 3-minute transfer, allowable delay −30 to 120 minutes), the 85–90% prediction band averaged <strong>87.61% predicted vs. 79.20% observed</strong> across 2,101 flights. The 95–99% band averaged <strong>96.00% vs. 94.27%</strong> across 1,484 flights. These group results are not guarantees for an individual flight.</p><p>Probabilities condition on a verified regular arrival and scheduled transit. Cancellations, diversions and transit disruptions are excluded. Extra airport time is a scenario assumption, not a measured baggage prediction. Fares are illustrative editable inputs, not live quotes. No training or recalibration occurs in this dashboard.</p><p class="small muted" id="model-fingerprint"></p><p><a class="link-button" href="https://isaacoliva.io/projects/last-connection/" target="_blank" rel="noopener">About this project ↗</a></p></dialog>
 </body>
 </html>
