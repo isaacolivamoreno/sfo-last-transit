@@ -39,7 +39,8 @@ def handler_for(service):
                                                            args.get("origin", [""])[0]))
                 files = {"/": ("index.html", "text/html; charset=utf-8"),
                          "/style.css": ("style.css", "text/css; charset=utf-8"),
-                         "/app.js": ("app.js", "text/javascript; charset=utf-8")}
+                         "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+                         "/fonts/instrument-sans-latin.woff2": ("fonts/instrument-sans-latin.woff2", "font/woff2")}
                 if url.path in files:
                     filename, mime = files[url.path]
                     return self.send(200, (STATIC / filename).read_bytes(), mime)
