@@ -37,12 +37,14 @@
 \newcommand{\source}[1]{\textup{[#1]}}
 \newcommand{\plotbar}[3]{\textcolor{#1}{\rule{#2}{7pt}}\hspace{5pt}#3}
 \newcommand{\reporturl}{https://github.com/isaacolivamoreno/sfo-last-transit}
-\newcommand{\demourl}{https://sfo-last-connection-dashboard.onrender.com/}
+\newcommand{\demourl}{https://lastconnection.isaacoliva.io}
+\newcommand{\storyurl}{https://isaacoliva.io/projects/last-connection/}
 
 \begin{document}
 \thispagestyle{empty}
-\href{\demourl}{\small\bfseries Open the dashboard}\enspace\textcolor{Line}{|}\enspace
-\href{\reporturl}{\small\bfseries Project repository}
+\href{\storyurl}{\small\bfseries Project page}\enspace\textcolor{Line}{|}\enspace
+\href{\demourl}{\small\bfseries Live dashboard}\enspace\textcolor{Line}{|}\enspace
+\href{\reporturl}{\small\bfseries GitHub repository}
 
 \vspace*{.69in}
 {\large\bfseries IEOR 242A Final Project\par}
@@ -219,5 +221,13 @@ We used OpenAI Codex to help with formatting, debugging, structuring and writing
 {[4]} & Team 15. \href{\reporturl/blob/main/modeling/MODELING_COMPLETION_REPORT.md}{Model comparison, freeze, and final holdout results}.\\
 {[5]} & Team 15. \href{\reporturl/blob/main/berkeley_decision_analysis.ipynb}{Berkeley decision backtest notebook and sensitivity analysis}.\\
 {[6]} & Team 15. \href{\reporturl/blob/main/Dashboard/DASHBOARD_HANDOFF.md}{Dashboard handoff} and \href{\reporturl/blob/main/Dashboard/dashboard/CARINE_ALIGNMENT_CHECK.json}{policy replay check}.\\
+\end{tabularx}}
+
+\subhead{Links}
+{\small
+\begin{tabularx}{\linewidth}{@{}p{1.25in}X@{}}
+Project page & \href{\storyurl}{\url{\storyurl}}\\
+Live dashboard & \href{\demourl}{\url{\demourl}}\\
+GitHub repository & \href{\reporturl}{\url{\reporturl}}\\
 \end{tabularx}}
 \end{document}
